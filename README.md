@@ -5,7 +5,7 @@ PWA pour gérer une Lunii (Fabrique à Histoires **V1/V2**) depuis le navigateur
 - **Ma Lunii** : connexion par USB (File System Access API), liste des histoires, ordre par glisser-déposer (`.pi`), installation, suppression (maintenir le bouton), export `.zip`.
 - **Arbre** : chaque histoire en graphe (écrans, menus, suites) avec les images de l’écran et l’écoute de chaque son.
 - **Atelier** : éditeur d’histoires : pictos/émojis/photo avec aperçu 16 niveaux de gris, enregistrement au micro, import d’images et de sons, menus à la molette, simulateur de Lunii, annuler/rétablir, sauvegarde automatique (IndexedDB).
-- **Bibliothèque** : stock d’histoires sur Cloudflare R2, protégé par un code.
+- **Bibliothèque** : stock d’histoires sur Cloudflare Workers KV (gratuit, sans carte bancaire : 1 Go), protégé par un code.
 
 Format d’échange : archives `.zip` STUdio (`story.json` + `assets/`).
 
@@ -20,7 +20,7 @@ L’accès à la Lunii nécessite **Chrome, Edge ou Brave sur ordinateur**. Bran
 ```bash
 npm install
 printf 'ACCESS_CODE=mon-code\n' > .dev.vars
-npm run worker:dev   # API + R2 local sur :8787
+npm run worker:dev   # API + KV local sur :8787
 npm run dev          # app sur :5173, /api proxifié vers le Worker
 ```
 
@@ -31,18 +31,22 @@ cp -a /media/$USER/LUNII /tmp/lunii-copy
 LUNII_COPY=/tmp/lunii-copy npm test
 ```
 
-## Déploiement (Cloudflare Workers + R2)
+## Déploiement (Cloudflare Workers + KV)
+
+En ligne : https://my-lunii.marseille-tech.workers.dev
 
 Une seule fois :
 
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create my-lunii-library
+npx wrangler kv namespace create my-lunii-library   # id à reporter dans wrangler.jsonc
 npx wrangler secret put ACCESS_CODE     # 8 caractères ou plus
 npm run deploy
 ```
 
-Ensuite, chaque push sur `main` redéploie via GitHub Actions (secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` à ajouter dans le dépôt).
+Ensuite `npm run deploy` après chaque changement, ou le workflow GitHub « Déploiement Cloudflare » lancé à la main (secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` à ajouter dans le dépôt).
+
+Limites du plan gratuit KV : 1 Go au total, 1 000 écritures par jour (une histoire = une écriture par tranche de 20 Mo).
 
 Sécurité : le Worker sert l’app **uniquement** après saisie du code (cookie HttpOnly signé, 30 jours) ; l’API accepte le même jeton en `Bearer`. Les tentatives de connexion sont limitées (8/min/IP). Changer `ACCESS_CODE` invalide toutes les sessions.
 

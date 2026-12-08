@@ -1,9 +1,9 @@
-// Cloudflare Worker: serves the app behind an access code and stores the library in R2.
+// Cloudflare Worker: serves the app behind an access code and stores the library in Workers KV.
 import { LOGIN_PAGE } from './login'
 
 interface Env {
   ASSETS: Fetcher
-  LIBRARY: R2Bucket
+  LIBRARY: KVNamespace
   ACCESS_CODE: string
   LOGIN_LIMITER?: RateLimit
   ALLOWED_ORIGINS?: string
@@ -76,75 +76,109 @@ async function login(req: Request, env: Env) {
   return res
 }
 
+// Library stored in Workers KV (free plan): archives are split into chunks of at most 20 MB.
+type Meta = { title: string; description: string; size: number; updatedAt: string; version: string; chunks: number; hasCover: boolean }
+const CHUNK = 20 * 1024 * 1024
+
+async function getMeta(env: Env, id: string) {
+  return env.LIBRARY.get<Meta>(`meta:${id}`, 'json')
+}
+
+async function putMeta(env: Env, id: string, meta: Meta) {
+  const listed = { title: meta.title.slice(0, 200), description: meta.description.slice(0, 300), size: meta.size, updatedAt: meta.updatedAt, hasCover: meta.hasCover }
+  await env.LIBRARY.put(`meta:${id}`, JSON.stringify(meta), { metadata: listed })
+}
+
+async function dropChunks(env: Env, id: string, version: string, count: number) {
+  for (let i = 1; i <= count; i++) await env.LIBRARY.delete(`chunk:${id}:${version}:${i}`)
+}
+
+/** Store a new version of an archive, then remove the previous one. */
+async function commit(env: Env, id: string, version: string, chunks: number, size: number, info: { title: string; description: string }) {
+  const old = await getMeta(env, id)
+  await putMeta(env, id, { ...info, size, updatedAt: new Date().toISOString(), version, chunks, hasCover: old?.hasCover ?? false })
+  if (old && old.version !== version) await dropChunks(env, id, old.version, old.chunks)
+}
+
+async function readBody(req: Request) {
+  const buf = await req.arrayBuffer()
+  if (buf.byteLength > CHUNK) throw new RangeError('Morceau trop gros')
+  return buf
+}
+
 async function library(req: Request, env: Env, parts: string[]) {
   const [id, sub, uploadId, partNo] = parts
   if (!id) {
-    const covers = new Set<string>()
+    const items = []
     let cursor: string | undefined
     do {
-      const page = await env.LIBRARY.list({ prefix: 'covers/', cursor })
-      page.objects.forEach((o) => covers.add(o.key.slice(7)))
-      cursor = page.truncated ? page.cursor : undefined
-    } while (cursor)
-    const items = []
-    do {
-      const page = await env.LIBRARY.list({ prefix: 'packs/', cursor, include: ['customMetadata'] })
-      for (const o of page.objects) {
-        const pid = o.key.slice(6, -4)
-        items.push({ id: pid, title: o.customMetadata?.title ?? pid, description: o.customMetadata?.description ?? '', size: o.size, updatedAt: o.uploaded.toISOString(), hasCover: covers.has(pid) })
-      }
-      cursor = page.truncated ? page.cursor : undefined
+      const page = await env.LIBRARY.list<Omit<Meta, 'version' | 'chunks'>>({ prefix: 'meta:', cursor })
+      for (const k of page.keys) if (k.metadata) items.push({ id: k.name.slice(5), ...k.metadata })
+      cursor = page.list_complete ? undefined : page.cursor
     } while (cursor)
     items.sort((a, b) => a.title.localeCompare(b.title, 'fr'))
     return json(items)
   }
   if (!ID.test(id)) return text('Identifiant invalide', 400)
-  const packKey = `packs/${id}.zip`
-  const meta = () => ({
+  const info = () => ({
     title: decodeURIComponent(req.headers.get('x-title') ?? '').slice(0, 200) || id,
     description: decodeURIComponent(req.headers.get('x-description') ?? '').slice(0, 2000),
   })
 
   if (sub === 'cover') {
     if (req.method === 'PUT') {
-      await env.LIBRARY.put(`covers/${id}`, req.body, { httpMetadata: { contentType: req.headers.get('content-type') ?? 'image/png' } })
+      await env.LIBRARY.put(`cover:${id}`, await readBody(req), { metadata: { type: req.headers.get('content-type') ?? 'image/png' } })
+      const meta = await getMeta(env, id)
+      if (meta && !meta.hasCover) await putMeta(env, id, { ...meta, hasCover: true })
       return text('ok', 200)
     }
-    const o = await env.LIBRARY.get(`covers/${id}`)
-    if (!o) return text('Introuvable', 404)
-    return new Response(o.body, { headers: { 'content-type': o.httpMetadata?.contentType ?? 'image/png', 'cache-control': 'private, max-age=300' } })
+    const o = await env.LIBRARY.getWithMetadata<{ type: string }>(`cover:${id}`, 'arrayBuffer')
+    if (!o.value) return text('Introuvable', 404)
+    return new Response(o.value, { headers: { 'content-type': o.metadata?.type ?? 'image/png', 'cache-control': 'private, max-age=300' } })
   }
 
-  // Multipart uploads, for archives larger than the Worker request limit.
+  // Uploads in parts: POST → uploadId, PUT part n (≤ 20 MB), POST complete.
   if (sub === 'uploads') {
-    if (req.method === 'POST' && !uploadId) {
-      const mp = await env.LIBRARY.createMultipartUpload(packKey, { customMetadata: meta(), httpMetadata: { contentType: 'application/zip' } })
-      return json({ uploadId: mp.uploadId })
+    if (req.method === 'POST' && !uploadId) return json({ uploadId: crypto.randomUUID().slice(0, 8), partSize: CHUNK })
+    if (!uploadId || !/^[0-9a-f]{8}$/.test(uploadId)) return text('Envoi inconnu', 400)
+    if (req.method === 'PUT' && partNo && /^\d+$/.test(partNo)) {
+      const body = await readBody(req)
+      await env.LIBRARY.put(`chunk:${id}:${uploadId}:${partNo}`, body)
+      return json({ partNumber: Number(partNo), size: body.byteLength })
     }
-    const mp = env.LIBRARY.resumeMultipartUpload(packKey, uploadId)
-    if (req.method === 'PUT' && partNo) return json(await mp.uploadPart(Number(partNo), req.body!))
     if (req.method === 'POST' && partNo === 'complete') {
-      await mp.complete(((await req.json()) as { parts: R2UploadedPart[] }).parts)
-      return text('ok', 200)
-    }
-    if (req.method === 'DELETE') {
-      await mp.abort()
+      const { parts: done } = (await req.json()) as { parts: { partNumber: number; size: number }[] }
+      await commit(env, id, uploadId, done.length, done.reduce((n, p) => n + p.size, 0), info())
       return text('ok', 200)
     }
     return text('Méthode non prise en charge', 405)
   }
 
   if (req.method === 'GET') {
-    const o = await env.LIBRARY.get(packKey)
-    if (!o) return text('Introuvable', 404)
-    return new Response(o.body, { headers: { 'content-type': 'application/zip', 'content-length': String(o.size) } })
+    const meta = await getMeta(env, id)
+    if (!meta) return text('Introuvable', 404)
+    let i = 0
+    const stream = new ReadableStream<Uint8Array>({
+      async pull(ctrl) {
+        if (++i > meta.chunks) return ctrl.close()
+        const v = await env.LIBRARY.get(`chunk:${id}:${meta.version}:${i}`, 'arrayBuffer')
+        if (!v) return ctrl.error(new Error(`Morceau ${i} manquant`))
+        ctrl.enqueue(new Uint8Array(v))
+      },
+    })
+    return new Response(stream, { headers: { 'content-type': 'application/zip', 'content-length': String(meta.size) } })
   }
   if (req.method === 'PUT') {
-    await env.LIBRARY.put(packKey, req.body, { customMetadata: meta(), httpMetadata: { contentType: 'application/zip' } })
+    const body = await readBody(req)
+    const version = crypto.randomUUID().slice(0, 8)
+    await env.LIBRARY.put(`chunk:${id}:${version}:1`, body)
+    await commit(env, id, version, 1, body.byteLength, info())
     return text('ok', 200)
   }
   if (req.method === 'DELETE') {
-    await env.LIBRARY.delete([packKey, `covers/${id}`])
+    const meta = await getMeta(env, id)
+    if (meta) await dropChunks(env, id, meta.version, meta.chunks)
+    await Promise.all([env.LIBRARY.delete(`meta:${id}`), env.LIBRARY.delete(`cover:${id}`)])
     return text('ok', 200)
   }
   return text('Méthode non prise en charge', 405)
@@ -168,7 +202,7 @@ export default {
         else res = text('Introuvable', 404)
       } catch (e) {
         console.error('API error', url.pathname, e)
-        res = text('Erreur serveur', 500)
+        res = e instanceof RangeError ? text(e.message, 413) : text('Erreur serveur', 500)
       }
       return cors(req, env, res)
     }

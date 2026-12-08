@@ -1,7 +1,7 @@
-// Client for the remote library (Cloudflare Worker + R2). Same origin by default.
+// Client for the remote library (Cloudflare Worker + KV). Same origin by default.
 export type RemoteItem = { id: string; title: string; description: string; size: number; updatedAt: string; hasCover: boolean }
 
-const PART = 64 * 1024 * 1024
+const PART = 20 * 1024 * 1024
 const TOKEN = 'my-lunii-token'
 const URL_KEY = 'my-lunii-remote'
 
@@ -59,7 +59,7 @@ export const remote = {
     if (zip.size <= PART) {
       await call(`/library/${id}`, { method: 'PUT', body: zip, headers })
     } else {
-      // Workers refuse bodies over 100 MB: send big archives in parts.
+      // The library stores at most 20 MB per piece: send big archives in parts.
       const { uploadId } = await (await call(`/library/${id}/uploads`, { method: 'POST', headers })).json()
       const parts = []
       for (let i = 0, n = 1; i < zip.size; i += PART, n++) {
