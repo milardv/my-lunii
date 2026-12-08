@@ -5,7 +5,8 @@ import type { Pack } from './pack'
 const db = createStore('my-lunii', 'kv')
 
 export type PackMeta = { title: string; description?: string; cover?: Blob }
-export type Draft = { id: string; pack: Pack; updatedAt: number }
+/** bookId/imagesVersion: set for books downloaded from the catalogue, to redraw their images when the rules change. */
+export type Draft = { id: string; pack: Pack; updatedAt: number; bookId?: string; imagesVersion?: number }
 
 export const store = {
   handle: () => get<FileSystemDirectoryHandle>('device-handle', db),

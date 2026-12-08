@@ -1,7 +1,7 @@
 // Turns a catalogue book into a Lunii pack: cover, a menu with one entry per chapter, and the chapters.
 import { CONTROLS, uid, type ActionNode, type Pack, type StageNode, type Story } from '../lib/pack'
 import { decodeToMono, encodeMp3Async, head, normalize } from '../lib/lunii/audio'
-import { illustrate } from '../lib/picto'
+import { bookPicto, illustrate, matchPicto } from '../lib/picto'
 import type { Book } from './types'
 
 export type BuildProgress = (label: string, done: number, total: number) => void
@@ -31,6 +31,7 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     return name
   }
   const total = book.chapters.length
+  const mainPicto = bookPicto(book.id, book.title, book.summary)
   const chapters: { full: string; teaser: string; image: string }[] = []
   let coverAudio = ''
 
@@ -49,7 +50,7 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     chapters.push({
       full: add(mp3(full), 'mp3'),
       teaser: add(mp3(short), 'mp3'),
-      image: add(await illustrate({ title: ch.title, context: book.title, number: total > 1 ? i + 1 : undefined }), 'png'),
+      image: add(await illustrate({ title: ch.title, picto: matchPicto(ch.title) ?? mainPicto, number: total > 1 ? i + 1 : undefined }), 'png'),
     })
   }
   onProgress('Création de l’histoire', total, total)
@@ -58,7 +59,7 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     uuid: uid(),
     type: 'stage',
     name: 'Couverture',
-    image: add(await illustrate({ title: book.title, context: book.summary }), 'png'),
+    image: add(await illustrate({ title: book.title, subtitle: book.author, picto: mainPicto }), 'png'),
     audio: coverAudio,
     okTransition: null,
     homeTransition: null,
@@ -109,18 +110,22 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
 }
 
 /** Redraw every screen of a downloaded book with the current image rules (config/images.json). */
-export async function restyle(pack: Pack, onProgress?: BuildProgress): Promise<Pack> {
+export async function restyle(pack: Pack, book?: Pick<Book, 'id' | 'title' | 'summary' | 'author'>, onProgress?: BuildProgress): Promise<Pack> {
   const assets = { ...pack.assets }
   const story = structuredClone(pack.story)
   const stories = story.stageNodes
   const byTitle = new Map<string, string>()
+  const mainPicto = bookPicto(book?.id, story.title, book?.summary)
   for (const [i, s] of stories.entries()) {
     onProgress?.('Nouvelles images', i, stories.length)
-    let opts: { title: string; context?: string; number?: number }
+    let opts: Parameters<typeof illustrate>[0]
     const numbered = s.name.match(/^(\d+)\. (.*)$/)
-    if (s.squareOne) opts = { title: story.title, context: story.description }
-    else if (numbered) opts = { title: numbered[2], context: story.title, number: Number(numbered[1]) }
-    else opts = { title: s.name.replace(/ \(lecture\)$/, ''), context: story.title }
+    if (s.squareOne) opts = { title: story.title, subtitle: book?.author, picto: mainPicto }
+    else if (numbered) opts = { title: numbered[2], picto: matchPicto(numbered[2]) ?? mainPicto, number: Number(numbered[1]) }
+    else {
+      const t = s.name.replace(/ \(lecture\)$/, '')
+      opts = { title: t, picto: matchPicto(t) ?? mainPicto }
+    }
     const key = JSON.stringify(opts.title)
     // A chapter's menu entry and its reading screen share the same image.
     let name = s.squareOne ? undefined : byTitle.get(key)

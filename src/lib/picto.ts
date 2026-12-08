@@ -25,11 +25,26 @@ export function iconImage(name: string, color: string, strokeWidth = 1.75): Prom
 
 const norm = (s: string) => ` ${s.toLowerCase().normalize('NFC').replace(/[’'.,;:!?«»"()-]/g, ' ').replace(/\s+/g, ' ')} `
 
-/** Pick the pictogram whose keywords appear in the texts, in order of priority (episode, then book). */
+export const IMAGES_VERSION = rules.version
+
+/** Pictogram whose keywords appear in the text, or null. */
+export function matchPicto(text: string): string | null {
+  const n = norm(text)
+  for (const rule of rules.motsCles) if (rule.mots.some((m) => n.includes(` ${m.toLowerCase()} `))) return rule.picto
+  return null
+}
+
+/** Cover pictogram of a catalogue book: fixed in the config, else guessed from its title and summary. */
+export function bookPicto(bookId: string | undefined, title: string, summary = ''): string {
+  const fixed = bookId ? (rules.pictoParLivre as Record<string, string>)[bookId] : undefined
+  return fixed ?? matchPicto(title) ?? matchPicto(summary) ?? rules.pictoParDefaut
+}
+
+/** Pick a pictogram from several texts, in order of priority (episode, then book). */
 export function pickPicto(...texts: string[]): string {
   for (const t of texts) {
-    const n = norm(t)
-    for (const rule of rules.motsCles) if (rule.mots.some((m) => n.includes(` ${m.toLowerCase()} `))) return rule.picto
+    const p = matchPicto(t)
+    if (p) return p
   }
   return rules.pictoParDefaut
 }
@@ -49,7 +64,7 @@ function wrap(ctx: OffscreenCanvasRenderingContext2D, text: string, max: number)
 }
 
 /** Black and white screen: schematic pictogram matching the story, short title below, optional number. */
-export async function illustrate(opts: { title: string; context?: string; number?: number }): Promise<Blob> {
+export async function illustrate(opts: { title: string; context?: string; number?: number; picto?: string; subtitle?: string }): Promise<Blob> {
   const s = rules.style
   const font = (size: number) => `${s.texte.graisse} ${size}px "${s.texte.police}", system-ui, sans-serif`
   await document.fonts.load(font(s.texte.tailleMax)).catch(() => {})
@@ -67,10 +82,11 @@ export async function illustrate(opts: { title: string; context?: string; number
     if (lines.length <= s.texte.lignesMax) break
   }
   lines = lines.slice(0, s.texte.lignesMax)
-  const textH = lines.length * size * 1.12
+  const subSize = 13
+  const textH = lines.length * size * 1.12 + (opts.subtitle ? subSize + 6 : 0)
   const area = s.hauteur - textH - 16
 
-  const icon = await iconImage(pickPicto(opts.title, opts.context ?? ''), s.encre, s.epaisseurTrait)
+  const icon = await iconImage(opts.picto ?? pickPicto(opts.title, opts.context ?? ''), s.encre, s.epaisseurTrait)
   const iconSize = Math.min(area - 8, s.hauteur * s.taillePicto)
   ctx.drawImage(icon, (s.largeur - iconSize) / 2, (area - iconSize) / 2 + 6, iconSize, iconSize)
 
@@ -79,6 +95,10 @@ export async function illustrate(opts: { title: string; context?: string; number
   ctx.textBaseline = 'top'
   ctx.font = font(size)
   lines.forEach((l, i) => ctx.fillText(l, s.largeur / 2, s.hauteur - textH - 8 + i * size * 1.12))
+  if (opts.subtitle) {
+    ctx.font = font(subSize)
+    ctx.fillText(opts.subtitle.slice(0, 44), s.largeur / 2, s.hauteur - subSize - 10)
+  }
 
   if (s.numero && opts.number !== undefined) {
     ctx.font = font(22)

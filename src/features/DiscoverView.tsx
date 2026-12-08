@@ -8,6 +8,7 @@ import { luniiSize, type Book, type Catalog, type ExternalSource, type Voice } f
 import { store } from '../lib/store'
 import { uid } from '../lib/pack'
 import { formatSize } from '../lib/display'
+import { IMAGES_VERSION, bookPicto, illustrate } from '../lib/picto'
 import { useWorkspace } from '../app/workspace'
 import { useDevice } from '../app/device'
 import { HoldButton, Progress, EASE_OUT } from '../components/ui'
@@ -32,8 +33,9 @@ const useJobs = () =>
   )
 
 const duration = (s: number) => {
-  const h = Math.floor(s / 3600)
-  const m = Math.round((s % 3600) / 60)
+  const total = Math.round(s / 60)
+  const h = Math.floor(total / 60)
+  const m = total % 60
   return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`
 }
 
@@ -74,7 +76,7 @@ function BookCard({ book, index, draftId, onDownloaded, onRemoveLocal, onRemoveB
         abort.signal,
       )
       const id = uid()
-      await store.saveDraft({ id, pack, updatedAt: Date.now() })
+      await store.saveDraft({ id, pack, updatedAt: Date.now(), bookId: book.id, imagesVersion: IMAGES_VERSION })
       await downloads.set(book.id, id)
       onDownloaded(id)
       toast.success(`« ${book.title} » est prêt`, { description: 'Disponible dans l’atelier, à installer sur la Lunii.' })
@@ -104,10 +106,7 @@ function BookCard({ book, index, draftId, onDownloaded, onRemoveLocal, onRemoveB
       animate={{ opacity: 1, transform: 'translateY(0px)' }}
       transition={{ duration: 0.3, ease: EASE_OUT, delay: Math.min(index, 8) * 0.04 }}
     >
-      <div className="book-cover" style={{ background: packColor(index) }}>
-        <BookOpen />
-        <span>{book.author}</span>
-      </div>
+      <BookCover book={book} index={index} />
       <div className="book-body">
         <div>
           <h3>{book.title}</h3>
@@ -154,7 +153,7 @@ function BookCard({ book, index, draftId, onDownloaded, onRemoveLocal, onRemoveB
                   if (!d) return onRemoveLocal()
                   const id = toast.loading('Nouvelles images…')
                   try {
-                    await store.saveDraft({ ...d, pack: await restyle(d.pack), updatedAt: Date.now() })
+                    await store.saveDraft({ ...d, pack: await restyle(d.pack, book), updatedAt: Date.now(), bookId: book.id, imagesVersion: IMAGES_VERSION })
                     toast.success('Images refaites', { id, description: 'Noir et blanc, un picto par épisode.' })
                   } catch (e) {
                     toast.error('Images impossibles à refaire', { id, description: String((e as Error).message ?? e) })
@@ -176,6 +175,33 @@ function BookCard({ book, index, draftId, onDownloaded, onRemoveLocal, onRemoveB
         </AnimatePresence>
       </div>
     </motion.article>
+  )
+}
+
+// Cover previews, drawn once per book with the same rules as on the Lunii.
+const covers = new Map<string, Promise<string>>()
+function coverUrl(book: Book) {
+  let p = covers.get(book.id)
+  if (!p) {
+    p = illustrate({ title: book.title, subtitle: book.author, picto: bookPicto(book.id, book.title, book.summary) }).then((b) => URL.createObjectURL(b))
+    covers.set(book.id, p)
+  }
+  return p
+}
+
+function BookCover({ book, index }: { book: Book; index: number }) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    void coverUrl(book).then((u) => alive && setUrl(u))
+    return () => {
+      alive = false
+    }
+  }, [book])
+  return (
+    <div className="book-cover" style={{ background: packColor(index) }}>
+      <div className="book-screen">{url ? <img className="cover-fade" src={url} alt="" /> : <BookOpen />}</div>
+    </div>
   )
 }
 
@@ -203,7 +229,19 @@ export function DiscoverView() {
 
   const refreshLocal = useCallback(async (books: Book[]) => {
     const entries = await Promise.all(books.map(async (b) => [b.id, await downloads.get(b.id)] as const))
-    const drafts = new Set((await store.drafts()).map((d) => d.id))
+    const all = await store.drafts()
+    const drafts = new Set(all.map((d) => d.id))
+    // Downloads made with older image rules get new images automatically.
+    const outdated = entries.flatMap(([bookId, draftId]) => {
+      const d = all.find((x) => x.id === draftId)
+      const book = books.find((b) => b.id === bookId)
+      return d && book && d.imagesVersion !== IMAGES_VERSION ? [{ d, book }] : []
+    })
+    if (outdated.length) {
+      const id = toast.loading(`Nouvelles images pour ${outdated.length} livre${outdated.length > 1 ? 's' : ''}…`)
+      for (const { d, book } of outdated) await store.saveDraft({ ...d, pack: await restyle(d.pack, book), updatedAt: Date.now(), bookId: book.id, imagesVersion: IMAGES_VERSION })
+      toast.success('Images mises à jour', { id, description: 'Un picto noir et blanc par épisode, cohérent avec chaque histoire.' })
+    }
     setLocal(Object.fromEntries(entries.filter(([, v]) => v && drafts.has(v)) as [string, string][]))
     const est = await navigator.storage?.estimate?.()
     if (est) setQuota({ usage: est.usage ?? 0, quota: est.quota ?? 0 })

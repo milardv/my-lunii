@@ -466,3 +466,9 @@ input[type='range'] { width: 100%; accent-color: var(--teal); }
 .book-step { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .section-h { font-size: 20px; font-weight: 900; margin-top: 36px; }
 .edge-back .react-flow__edge-path { stroke: #e6dfd3; stroke-width: 1; stroke-dasharray: 3 6; }
+.book-cover { width: 132px; padding: 12px 10px; justify-content: center; }
+.book-screen { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #fff; display: grid; place-items: center; color: var(--faint); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12); }
+.book-screen img { width: 100%; height: 100%; object-fit: cover; }
+.book { flex-direction: column; }
+.book-cover { width: 100%; padding: 16px; display: grid; place-items: center; }
+.book-screen { width: min(240px, 100%); }

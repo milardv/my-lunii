@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { toast } from 'sonner'
 import { Background, Controls as FlowControls, MiniMap, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type Node } from '@xyflow/react'
-import { AlertCircle, ArrowLeft, Check, Cloud, Download, LayoutGrid, Loader2, Pencil, Play, Redo2, Undo2, Usb } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ImagePlus, Check, Cloud, Download, LayoutGrid, Loader2, Pencil, Play, Redo2, Undo2, Usb } from 'lucide-react'
 import { useWorkspace, type EditorSession } from '../app/workspace'
 import { useDevice } from '../app/device'
 import { squareOne, uid, validate, type AssetEntry, type Pack, type Story } from '../lib/pack'
@@ -11,6 +11,7 @@ import { store } from '../lib/store'
 import { download, slug } from '../lib/display'
 import { usePlayer } from '../lib/player'
 import { EASE_OUT } from '../components/ui'
+import { illustrate, matchPicto, pickPicto } from '../lib/picto'
 import { ensurePositions, toFlow } from './graph'
 import { EditorContext, nodeTypes, type EditorApi } from './nodes'
 import * as ops from './ops'
@@ -181,6 +182,28 @@ function EditorInner({ session }: { session: EditorSession }) {
       setTimeout(() => openEditor(full), 0)
     })
 
+  const missing = story.stageNodes.filter((s) => !s.image)
+  const fillImages = () =>
+    run(async () => {
+      const id = toast.loading(`Images pour ${missing.length} écran${missing.length > 1 ? 's' : ''}…`)
+      const main = pickPicto(story.title, story.description)
+      const made = new Map<string, Blob>()
+      for (const s of missing) {
+        const title = s.squareOne ? story.title : s.name
+        made.set(s.uuid, await illustrate({ title, picto: matchPicto(title) ?? main }))
+      }
+      mutate((st, assets) => {
+        for (const s of st.stageNodes) {
+          const blob = made.get(s.uuid)
+          if (!blob || s.image) continue
+          const name = `${uid()}.png`
+          assets[name] = { blob, ready: false }
+          s.image = name
+        }
+      })
+      toast.success('Images ajoutées', { id, description: 'Noir et blanc, picto choisi d’après le nom de chaque écran (config/images.json).' })
+    })
+
   const errors = issues.filter((i) => i.level === 'error').length
   const sel = selected && (story.stageNodes.some((s) => s.uuid === selected) || story.actionNodes.some((a) => a.id === selected)) ? selected : null
 
@@ -205,6 +228,11 @@ function EditorInner({ session }: { session: EditorSession }) {
             <>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={undo} disabled={!history.current.past.length} aria-label="Annuler" title="Annuler (Ctrl+Z)"><Undo2 /></button>
               <button className="btn btn-ghost btn-icon btn-sm" onClick={redo} disabled={!history.current.future.length} aria-label="Rétablir" title="Rétablir (Ctrl+Maj+Z)"><Redo2 /></button>
+              {missing.length > 0 && (
+                <button className="btn btn-ghost btn-sm" disabled={busy} onClick={fillImages} title="Donner une image de base aux écrans qui n’en ont pas">
+                  <ImagePlus /> Images ({missing.length})
+                </button>
+              )}
               <button className="btn btn-ghost btn-sm" onClick={() => { mutate((s) => void ensurePositions(s, true)); setTimeout(() => flow.fitView({ duration: 400 }), 50) }} title="Réorganiser l’arbre"><LayoutGrid /> Ranger</button>
             </>
           )}

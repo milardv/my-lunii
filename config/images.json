@@ -1,11 +1,12 @@
 {
-  "$comment": "Règles des images générées pour les histoires (catalogue Découvrir). Modifiable : les mots-clés choisissent le picto, le style fixe le rendu.",
+  "$comment": "Règles des images générées pour les histoires. 'pictoParLivre' fixe le picto de la couverture (et des épisodes sans mot-clé) ; 'motsCles' choisit le picto de chaque épisode d'après son titre.",
   "criteres": [
     "Noir et blanc uniquement : 2 couleurs, aucun gris ni dégradé (affichage Lunii en 16 niveaux de gris, rendu net sans tramage).",
     "Compatible Lunii : 320 × 240 pixels, converti en BMP 4 bits RLE à l'installation.",
     "Formes schématiques et simples : un seul picto au trait épais, centré, lisible sur le petit écran.",
     "Cohérent avec l'histoire : picto choisi d'après les mots du titre de l'épisode, sinon du livre.",
-    "Pas de photo, pas de texture, pas de détails fins ; texte court en gras sous le picto."
+    "Pas de photo, pas de texture, pas de détails fins ; texte court en gras sous le picto.",
+    "Une image de base pour chaque écran : si aucun mot-clé ne correspond, l'épisode reprend le picto du livre."
   ],
   "style": {
     "largeur": 320,
@@ -15,62 +16,545 @@
     "seuilNoirBlanc": 140,
     "epaisseurTrait": 2.6,
     "taillePicto": 0.5,
-    "texte": { "police": "Nunito Variable", "graisse": 900, "tailleMax": 26, "tailleMin": 14, "lignesMax": 2 },
+    "texte": {
+      "police": "Nunito Variable",
+      "graisse": 900,
+      "tailleMax": 26,
+      "tailleMin": 14,
+      "lignesMax": 2
+    },
     "numero": true
   },
   "pictoParDefaut": "BookOpen",
   "motsCles": [
-    { "picto": "Crown", "mots": ["roi", "reine", "prince", "princesse", "royaume", "dauphin", "monseigneur"] },
-    { "picto": "Castle", "mots": ["château", "palais", "forteresse", "donjon"] },
-    { "picto": "Wand", "mots": ["fée", "fées", "magie", "baguette", "enchanteur", "sorcière", "sorcier"] },
-    { "picto": "Moon", "mots": ["nuit", "dormant", "sommeil", "lune", "rêve"] },
-    { "picto": "Sun", "mots": ["soleil", "jour", "été"] },
-    { "picto": "Star", "mots": ["étoile", "étoiles"] },
-    { "picto": "Snowflake", "mots": ["neige", "hiver", "glace", "froid"] },
-    { "picto": "TreePine", "mots": ["sapin", "noël", "forêt", "bois", "bûcheron"] },
-    { "picto": "TreeDeciduous", "mots": ["arbre", "chêne", "verger"] },
-    { "picto": "Sprout", "mots": ["roseau", "graine", "plante", "jardin", "champs"] },
-    { "picto": "Flower", "mots": ["fleur", "fleurs", "rose", "roses"] },
-    { "picto": "Mountain", "mots": ["montagne", "montagnes", "alpes", "alpage", "rocher"] },
-    { "picto": "Waves", "mots": ["mer", "océan", "vague", "rivière", "fleuve", "lac"] },
-    { "picto": "Droplet", "mots": ["eau", "fontaine", "pluie", "source", "grenouille"] },
-    { "picto": "Flame", "mots": ["feu", "flamme", "dragon", "cheminée"] },
-    { "picto": "Ship", "mots": ["bateau", "navire", "vaisseau", "steamer", "paquebot"] },
-    { "picto": "Anchor", "mots": ["port", "ancre", "marin", "capitaine"] },
-    { "picto": "TrainFront", "mots": ["train", "chemin de fer", "locomotive"] },
-    { "picto": "Balloon", "mots": ["ballon"] },
-    { "picto": "Globe", "mots": ["monde", "voyage", "tour du monde", "pays"] },
-    { "picto": "Clock", "mots": ["heure", "heures", "horloge", "pari", "minuit"] },
-    { "picto": "House", "mots": ["maison", "chaumière", "village", "cabane"] },
-    { "picto": "Landmark", "mots": ["moulin", "ville", "église", "école"] },
-    { "picto": "Cat", "mots": ["chat", "chatte", "botté", "minet"] },
-    { "picto": "Dog", "mots": ["chien", "chiens"] },
-    { "picto": "Rabbit", "mots": ["lapin", "lièvre", "lapins"] },
-    { "picto": "Rat", "mots": ["rat", "rats", "souris"] },
-    { "picto": "Bird", "mots": ["oiseau", "oiseaux", "corbeau", "hirondelle", "coq", "poule", "pigeon", "colombe", "cigogne", "aigle", "geai", "paon", "héron", "rossignol", "perroquet"] },
-    { "picto": "Fish", "mots": ["poisson", "poissons", "carpe", "brochet"] },
-    { "picto": "Bug", "mots": ["fourmi", "cigale", "mouche", "mouches", "frelons", "abeille", "abeilles", "insecte", "araignée", "moucheron"] },
-    { "picto": "Snail", "mots": ["escargot", "limaçon"] },
-    { "picto": "Turtle", "mots": ["tortue"] },
-    { "picto": "Squirrel", "mots": ["écureuil"] },
-    { "picto": "PawPrint", "mots": ["loup", "loups", "renard", "ours", "lion", "tigre", "bête", "chèvre", "mouton", "brebis", "agneau", "âne", "mulet", "mulets", "cheval", "bœuf", "boeuf", "vache", "taureau", "singe", "éléphant"] },
-    { "picto": "Egg", "mots": ["œuf", "oeuf", "œufs"] },
-    { "picto": "Apple", "mots": ["pomme", "pommes", "fruit"] },
-    { "picto": "Milk", "mots": ["lait", "laitière", "pot au lait"] },
-    { "picto": "Cake", "mots": ["galette", "gâteau", "pâtissier", "fête"] },
-    { "picto": "Gift", "mots": ["cadeau", "cadeaux", "étrennes", "souhaits"] },
-    { "picto": "Gem", "mots": ["trésor", "or", "diamant", "diamants", "bijou", "perle", "perles"] },
-    { "picto": "Key", "mots": ["clé", "clef", "serrure"] },
-    { "picto": "Footprints", "mots": ["poucet", "bottes", "pas", "chemin", "marche"] },
-    { "picto": "Shirt", "mots": ["habit", "robe", "manteau", "peau", "pantoufle", "chaperon"] },
-    { "picto": "Sword", "mots": ["épée", "soldat", "chevalier", "guerre", "combat", "barbe bleue"] },
-    { "picto": "Ghost", "mots": ["ogre", "fantôme", "revenant", "géant", "monstre"] },
-    { "picto": "Heart", "mots": ["amour", "belle", "cœur", "coeur", "mariage"] },
-    { "picto": "Baby", "mots": ["enfant", "enfants", "bébé", "petit", "petite"] },
-    { "picto": "Users", "mots": ["frères", "sœurs", "soeurs", "famille", "deux", "trois"] },
-    { "picto": "Music", "mots": ["chanson", "musique", "chant", "flûte", "violon"] },
-    { "picto": "Bell", "mots": ["cloche", "cloches", "carillon"] },
-    { "picto": "Lamp", "mots": ["lampe", "lanterne", "bougie"] },
-    { "picto": "Book", "mots": ["livre", "conte", "contes", "histoire", "fable", "fables", "moralité"] }
-  ]
+    {
+      "picto": "Crown",
+      "mots": [
+        "roi",
+        "reine",
+        "prince",
+        "princesse",
+        "royaume",
+        "dauphin",
+        "monseigneur"
+      ]
+    },
+    {
+      "picto": "Castle",
+      "mots": [
+        "château",
+        "palais",
+        "forteresse",
+        "donjon"
+      ]
+    },
+    {
+      "picto": "Wand",
+      "mots": [
+        "fée",
+        "fées",
+        "magie",
+        "baguette",
+        "enchanteur",
+        "sorcière",
+        "sorcier"
+      ]
+    },
+    {
+      "picto": "Moon",
+      "mots": [
+        "nuit",
+        "dormant",
+        "sommeil",
+        "lune",
+        "rêve"
+      ]
+    },
+    {
+      "picto": "Sun",
+      "mots": [
+        "soleil",
+        "jour",
+        "été"
+      ]
+    },
+    {
+      "picto": "Star",
+      "mots": [
+        "étoile",
+        "étoiles"
+      ]
+    },
+    {
+      "picto": "Snowflake",
+      "mots": [
+        "neige",
+        "hiver",
+        "glace",
+        "froid"
+      ]
+    },
+    {
+      "picto": "TreePine",
+      "mots": [
+        "sapin",
+        "noël",
+        "forêt",
+        "bois",
+        "bûcheron"
+      ]
+    },
+    {
+      "picto": "TreeDeciduous",
+      "mots": [
+        "arbre",
+        "chêne",
+        "verger"
+      ]
+    },
+    {
+      "picto": "Sprout",
+      "mots": [
+        "roseau",
+        "graine",
+        "plante",
+        "jardin",
+        "champs"
+      ]
+    },
+    {
+      "picto": "Flower",
+      "mots": [
+        "fleur",
+        "fleurs",
+        "rose",
+        "roses"
+      ]
+    },
+    {
+      "picto": "Mountain",
+      "mots": [
+        "montagne",
+        "montagnes",
+        "alpes",
+        "alpage",
+        "rocher"
+      ]
+    },
+    {
+      "picto": "Waves",
+      "mots": [
+        "mer",
+        "océan",
+        "vague",
+        "rivière",
+        "fleuve",
+        "lac"
+      ]
+    },
+    {
+      "picto": "Droplet",
+      "mots": [
+        "eau",
+        "fontaine",
+        "pluie",
+        "source",
+        "grenouille"
+      ]
+    },
+    {
+      "picto": "Flame",
+      "mots": [
+        "feu",
+        "flamme",
+        "dragon",
+        "cheminée"
+      ]
+    },
+    {
+      "picto": "Ship",
+      "mots": [
+        "bateau",
+        "navire",
+        "vaisseau",
+        "steamer",
+        "paquebot"
+      ]
+    },
+    {
+      "picto": "Anchor",
+      "mots": [
+        "port",
+        "ancre",
+        "marin",
+        "capitaine"
+      ]
+    },
+    {
+      "picto": "TrainFront",
+      "mots": [
+        "train",
+        "chemin de fer",
+        "locomotive"
+      ]
+    },
+    {
+      "picto": "Balloon",
+      "mots": [
+        "ballon"
+      ]
+    },
+    {
+      "picto": "Globe",
+      "mots": [
+        "monde",
+        "voyage",
+        "tour du monde",
+        "pays"
+      ]
+    },
+    {
+      "picto": "Clock",
+      "mots": [
+        "heure",
+        "heures",
+        "horloge",
+        "pari",
+        "minuit"
+      ]
+    },
+    {
+      "picto": "House",
+      "mots": [
+        "maison",
+        "chaumière",
+        "village",
+        "cabane"
+      ]
+    },
+    {
+      "picto": "Landmark",
+      "mots": [
+        "moulin",
+        "ville",
+        "église",
+        "école"
+      ]
+    },
+    {
+      "picto": "Cat",
+      "mots": [
+        "chat",
+        "chatte",
+        "botté",
+        "minet"
+      ]
+    },
+    {
+      "picto": "Dog",
+      "mots": [
+        "chien",
+        "chiens"
+      ]
+    },
+    {
+      "picto": "Rabbit",
+      "mots": [
+        "lapin",
+        "lièvre",
+        "lapins"
+      ]
+    },
+    {
+      "picto": "Rat",
+      "mots": [
+        "rat",
+        "rats",
+        "souris"
+      ]
+    },
+    {
+      "picto": "Bird",
+      "mots": [
+        "oiseau",
+        "oiseaux",
+        "corbeau",
+        "hirondelle",
+        "coq",
+        "poule",
+        "pigeon",
+        "colombe",
+        "cigogne",
+        "aigle",
+        "geai",
+        "paon",
+        "héron",
+        "rossignol",
+        "perroquet"
+      ]
+    },
+    {
+      "picto": "Fish",
+      "mots": [
+        "poisson",
+        "poissons",
+        "carpe",
+        "brochet"
+      ]
+    },
+    {
+      "picto": "Bug",
+      "mots": [
+        "fourmi",
+        "cigale",
+        "mouche",
+        "mouches",
+        "frelons",
+        "abeille",
+        "abeilles",
+        "insecte",
+        "araignée",
+        "moucheron"
+      ]
+    },
+    {
+      "picto": "Snail",
+      "mots": [
+        "escargot",
+        "limaçon"
+      ]
+    },
+    {
+      "picto": "Turtle",
+      "mots": [
+        "tortue"
+      ]
+    },
+    {
+      "picto": "Squirrel",
+      "mots": [
+        "écureuil"
+      ]
+    },
+    {
+      "picto": "PawPrint",
+      "mots": [
+        "loup",
+        "loups",
+        "renard",
+        "ours",
+        "lion",
+        "tigre",
+        "bête",
+        "chèvre",
+        "mouton",
+        "brebis",
+        "agneau",
+        "âne",
+        "mulet",
+        "mulets",
+        "cheval",
+        "bœuf",
+        "boeuf",
+        "vache",
+        "taureau",
+        "singe",
+        "éléphant"
+      ]
+    },
+    {
+      "picto": "Egg",
+      "mots": [
+        "œuf",
+        "oeuf",
+        "œufs"
+      ]
+    },
+    {
+      "picto": "Apple",
+      "mots": [
+        "pomme",
+        "pommes",
+        "fruit"
+      ]
+    },
+    {
+      "picto": "Milk",
+      "mots": [
+        "lait",
+        "laitière",
+        "pot au lait"
+      ]
+    },
+    {
+      "picto": "Cake",
+      "mots": [
+        "galette",
+        "gâteau",
+        "pâtissier",
+        "fête"
+      ]
+    },
+    {
+      "picto": "Gift",
+      "mots": [
+        "cadeau",
+        "cadeaux",
+        "étrennes",
+        "souhaits"
+      ]
+    },
+    {
+      "picto": "Gem",
+      "mots": [
+        "trésor",
+        "or",
+        "diamant",
+        "diamants",
+        "bijou",
+        "perle",
+        "perles"
+      ]
+    },
+    {
+      "picto": "Key",
+      "mots": [
+        "clé",
+        "clef",
+        "serrure"
+      ]
+    },
+    {
+      "picto": "Footprints",
+      "mots": [
+        "poucet",
+        "bottes",
+        "pas",
+        "chemin",
+        "marche"
+      ]
+    },
+    {
+      "picto": "Shirt",
+      "mots": [
+        "habit",
+        "robe",
+        "manteau",
+        "peau",
+        "pantoufle",
+        "chaperon"
+      ]
+    },
+    {
+      "picto": "Sword",
+      "mots": [
+        "épée",
+        "soldat",
+        "chevalier",
+        "guerre",
+        "combat",
+        "barbe bleue"
+      ]
+    },
+    {
+      "picto": "Ghost",
+      "mots": [
+        "ogre",
+        "fantôme",
+        "revenant",
+        "géant",
+        "monstre"
+      ]
+    },
+    {
+      "picto": "Heart",
+      "mots": [
+        "amour",
+        "belle",
+        "cœur",
+        "coeur",
+        "mariage"
+      ]
+    },
+    {
+      "picto": "Baby",
+      "mots": [
+        "enfant",
+        "enfants",
+        "bébé",
+        "petit",
+        "petite"
+      ]
+    },
+    {
+      "picto": "Users",
+      "mots": [
+        "frères",
+        "sœurs",
+        "soeurs",
+        "famille",
+        "deux",
+        "trois"
+      ]
+    },
+    {
+      "picto": "Music",
+      "mots": [
+        "chanson",
+        "musique",
+        "chant",
+        "flûte",
+        "violon"
+      ]
+    },
+    {
+      "picto": "Bell",
+      "mots": [
+        "cloche",
+        "cloches",
+        "carillon"
+      ]
+    },
+    {
+      "picto": "Lamp",
+      "mots": [
+        "lampe",
+        "lanterne",
+        "bougie"
+      ]
+    },
+    {
+      "picto": "Book",
+      "mots": [
+        "livre",
+        "conte",
+        "contes",
+        "histoire",
+        "fable",
+        "fables",
+        "moralité"
+      ]
+    }
+  ],
+  "version": 2,
+  "pictoParLivre": {
+    "contes_temps_passe_librivox": "Castle",
+    "contes_en_vers_librivox": "Crown",
+    "contesethistoirespreferesdesenfants_001_1003_librivox": "BookOpen",
+    "contes_iletaitunefois_002_1104_librivox": "BookOpen",
+    "nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox": "Wand",
+    "contesdumagasindesenfants_1002_librivox": "Heart",
+    "labelleetlabete_ezwa_1004_librivox": "Heart",
+    "compilation_de_contes_1904_librivox": "Bird",
+    "abcpetitscontes_1609_librivox": "Book",
+    "fables_lafontaine_01_librivox": "Bug",
+    "fables_lafontaine_02_librivox": "Rabbit",
+    "fablesflorian_ezwa_1201_librivox": "PawPrint",
+    "arbre_de_noel_2002_librivox": "TreePine",
+    "alice_au_pays_des_merveilles_1811_librivox": "Rabbit",
+    "heidi_cs_201101_librivox": "Mountain",
+    "tartarin_de_tarascon_ezwa_librivox": "Sun",
+    "lettres_de_mon_moulin_naf_0901_librivox": "Landmark",
+    "tour_du_monde_en_80_jours_librivox": "Globe"
+  }
 }
