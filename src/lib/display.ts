@@ -42,8 +42,13 @@ export function useAssetUrl(pack: Pack | null | undefined, name: string | null |
   return url
 }
 
-export const formatSize = (n: number) =>
-  n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} Ko` : n < 1024 ** 3 ? `${(n / 1024 / 1024).toFixed(1).replace('.', ',')} Mo` : `${(n / 1024 ** 3).toFixed(2).replace('.', ',')} Go`
+/** Decimal units, like the operating system and Cloudflare quotas (1 Go = 10⁹ octets). */
+export const formatSize = (n: number) => {
+  const f = (v: number, d: number) => v.toFixed(d).replace('.', ',')
+  if (n < 1e6) return `${Math.max(1, Math.round(n / 1e3))} Ko`
+  if (n < 1e9) return `${f(n / 1e6, n < 1e8 ? 1 : 0)} Mo`
+  return `${f(n / 1e9, 2).replace(/,00$/, "")} Go`
+}
 
 export const formatTime = (s: number) => {
   if (!Number.isFinite(s)) return '0:00'

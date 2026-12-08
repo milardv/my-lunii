@@ -66,7 +66,7 @@ export const remote = {
         onProgress?.(i / zip.size)
         parts.push(await (await call(`/library/${id}/uploads/${uploadId}/${n}`, { method: 'PUT', body: zip.slice(i, i + PART) })).json())
       }
-      await call(`/library/${id}/uploads/${uploadId}/complete`, { method: 'POST', body: JSON.stringify({ parts }), headers: { 'content-type': 'application/json' } })
+      await call(`/library/${id}/uploads/${uploadId}/complete`, { method: 'POST', body: JSON.stringify({ parts }), headers: { ...headers, 'content-type': 'application/json' } })
     }
     onProgress?.(1)
     if (cover) await call(`/library/${id}/cover`, { method: 'PUT', body: cover, headers: { 'content-type': cover.type } })

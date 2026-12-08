@@ -12,6 +12,9 @@ export const store = {
   saveHandle: (h: FileSystemDirectoryHandle) => set('device-handle', h, db),
   forgetHandle: () => del('device-handle', db),
 
+  capacity: (serial: string) => get<number>(`capacity:${serial}`, db),
+  saveCapacity: (serial: string, bytes: number) => set(`capacity:${serial}`, bytes, db),
+
   meta: (uuid: string) => get<PackMeta>(`meta:${uuid}`, db),
   saveMeta: (uuid: string, meta: PackMeta) => set(`meta:${uuid}`, meta, db),
 

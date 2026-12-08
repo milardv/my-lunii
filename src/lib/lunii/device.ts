@@ -102,16 +102,26 @@ export class LuniiDevice {
     return (await this.readOrder()).map((uuid) => ({ uuid, folder: folderOf(uuid), present: folders.has(folderOf(uuid)) }))
   }
 
-  async packSize(uuid: string): Promise<number> {
-    let total = 0
-    const walk = async (d: FileSystemDirectoryHandle) => {
-      for await (const h of d.values()) {
-        if (h.kind === 'file') total += (await (h as FileSystemFileHandle).getFile()).size
-        else await walk(h as FileSystemDirectoryHandle)
-      }
+  /** Space taken on the drive: per pack folder, and everything else. */
+  async usage(): Promise<{ total: number; packs: Map<string, number>; other: number }> {
+    const sizeOf = async (d: FileSystemDirectoryHandle): Promise<number> => {
+      let n = 0
+      for await (const h of d.values()) n += h.kind === 'file' ? (await (h as FileSystemFileHandle).getFile()).size : await sizeOf(h as FileSystemDirectoryHandle)
+      return n
     }
-    await walk(await dir(this.root, ['.content', folderOf(uuid)]))
-    return total
+    const packs = new Map<string, number>()
+    let other = 0
+    for await (const [name, h] of this.root.entries()) {
+      if (name === '.content' && h.kind === 'directory') {
+        for await (const [folder, p] of (h as FileSystemDirectoryHandle).entries()) {
+          if (p.kind === 'directory') packs.set(folder.toUpperCase(), await sizeOf(p as FileSystemDirectoryHandle))
+          else other += (await (p as FileSystemFileHandle).getFile()).size
+        }
+      } else if (h.kind === 'file') other += (await (h as FileSystemFileHandle).getFile()).size
+      else other += await sizeOf(h as FileSystemDirectoryHandle).catch(() => 0)
+    }
+    const total = other + [...packs.values()].reduce((a, b) => a + b, 0)
+    return { total, packs, other }
   }
 
   async readPack(uuid: string, title: string): Promise<Pack> {

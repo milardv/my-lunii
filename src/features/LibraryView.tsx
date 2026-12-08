@@ -7,7 +7,11 @@ import { importZip } from '../lib/studio'
 import { useWorkspace } from '../app/workspace'
 import { useDevice } from '../app/device'
 import { Cover, HoldButton, EASE_OUT } from '../components/ui'
-import { count, download, formatSize, slug } from '../lib/display'
+import { count, download, slug } from '../lib/display'
+import { PackShare, StorageCard, packColor } from './Storage'
+
+/** Free Workers KV plan: 1 GB in total. */
+const LIBRARY_CAPACITY = 1e9
 
 function Login({ onDone }: { onDone: () => void }) {
   const [code, setCode] = useState('')
@@ -61,7 +65,7 @@ function Login({ onDone }: { onDone: () => void }) {
   )
 }
 
-function RemoteTile({ item, onChanged, index }: { item: RemoteItem; onChanged: () => void; index: number }) {
+function RemoteTile({ item, onChanged, index, color, max, dim, onHover }: { item: RemoteItem; onChanged: () => void; index: number; color: string; max: number; dim: boolean; onHover: (id: string | null) => void }) {
   const { install, openEditor } = useWorkspace()
   const { device } = useDevice()
   const [cover, setCover] = useState<string | null>(null)
@@ -94,6 +98,10 @@ function RemoteTile({ item, onChanged, index }: { item: RemoteItem; onChanged: (
   return (
     <motion.div
       className="tile"
+      data-dim={dim}
+      onPointerEnter={() => onHover(item.id)}
+      onPointerLeave={() => onHover(null)}
+      style={{ boxShadow: `inset 0 3px 0 ${color}, var(--shadow-sm)` }}
       initial={{ opacity: 0, transform: 'translateY(8px)' }}
       animate={{ opacity: 1, transform: 'translateY(0px)' }}
       transition={{ duration: 0.3, ease: EASE_OUT, delay: Math.min(index, 8) * 0.04 }}
@@ -101,8 +109,8 @@ function RemoteTile({ item, onChanged, index }: { item: RemoteItem; onChanged: (
       <Cover url={cover} />
       <div className="tile-body">
         <h3>{item.title}</h3>
+        <PackShare size={item.size} capacity={LIBRARY_CAPACITY} max={max} color={color} />
         <div className="meta-chips">
-          <span className="chip tabular">{formatSize(item.size)}</span>
           <span className="chip">{new Date(item.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
         </div>
         <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -136,6 +144,7 @@ export function LibraryView() {
   const [items, setItems] = useState<RemoteItem[]>([])
   const [query, setQuery] = useState('')
   const [over, setOver] = useState(false)
+  const [hovered, setHovered] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -221,9 +230,28 @@ export function LibraryView() {
           <p>Envoie une histoire depuis ta Lunii (icône nuage) ou dépose des .zip ici.</p>
         </div>
       )}
+      {state === 'ready' && items.length > 0 && (
+        <StorageCard
+          title="Espace en ligne"
+          items={items.map((i) => ({ id: i.id, title: i.title, size: i.size }))}
+          loaded
+          capacity={LIBRARY_CAPACITY}
+          hovered={hovered}
+          onHover={setHovered}
+        />
+      )}
       <div className="grid">
         {shown.map((item, i) => (
-          <RemoteTile key={item.id} item={item} index={i} onChanged={load} />
+          <RemoteTile
+            key={item.id}
+            item={item}
+            index={i}
+            onChanged={load}
+            color={packColor(items.indexOf(item))}
+            max={Math.max(...items.map((x) => x.size))}
+            dim={hovered !== null && hovered !== item.id}
+            onHover={setHovered}
+          />
         ))}
       </div>
     </div>

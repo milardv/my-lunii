@@ -5,11 +5,12 @@ import { Cloud, Download, FileArchive, GitFork, GripVertical, HardDrive, Pencil,
 import { useDevice, type PackInfo } from '../app/device'
 import { useWorkspace } from '../app/workspace'
 import { Cover, HoldButton, Modal, ModalHead, EASE_OUT } from '../components/ui'
-import { count, download, formatSize, slug } from '../lib/display'
+import { count, download, slug } from '../lib/display'
 import { exportZip, importZip, materialize } from '../lib/studio'
 import { store, type Draft } from '../lib/store'
 import { useAssetUrl } from '../lib/display'
 import { squareOne } from '../lib/pack'
+import { DEFAULT_CAPACITY, PackShare, StorageCard, packColor, type Usage } from './Storage'
 
 export function LuniiArt({ cover }: { cover?: string | null }) {
   return (
@@ -59,7 +60,9 @@ function Connect() {
   )
 }
 
-function PackRow({ pack, onDragEnd }: { pack: PackInfo; onDragEnd: () => void }) {
+type Share = { size: number | undefined; capacity: number; max: number; color: string }
+
+function PackRow({ pack, onDragEnd, share, highlight, onHover }: { pack: PackInfo; onDragEnd: () => void; share: Share; highlight: boolean | null; onHover: (uuid: string | null) => void }) {
   const { device, rename, refresh } = useDevice()
   const { openEditor, upload } = useWorkspace()
   const controls = useDragControls()
@@ -84,6 +87,9 @@ function PackRow({ pack, onDragEnd }: { pack: PackInfo; onDragEnd: () => void })
       value={pack.uuid}
       as="li"
       className="pack-row"
+      data-dim={highlight === false}
+      onPointerEnter={() => onHover(pack.uuid)}
+      onPointerLeave={() => onHover(null)}
       dragListener={false}
       dragControls={controls}
       data-dragging={dragging}
@@ -101,6 +107,7 @@ function PackRow({ pack, onDragEnd }: { pack: PackInfo; onDragEnd: () => void })
       <span className="grip" onPointerDown={(e) => controls.start(e)} aria-label="Déplacer" title="Glisser pour changer l’ordre sur la Lunii">
         <GripVertical size={18} />
       </span>
+      <span className="pack-dot" style={{ background: share.color }} aria-hidden />
       <Cover url={pack.cover} />
       <div className="grow">
         <input className="inline-edit pack-title" defaultValue={pack.title} aria-label="Titre" onBlur={(e) => e.target.value.trim() && e.target.value !== pack.title && rename(pack.uuid, e.target.value.trim())} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
@@ -110,6 +117,7 @@ function PackRow({ pack, onDragEnd }: { pack: PackInfo; onDragEnd: () => void })
           <span className="chip tabular">{pack.folder}</span>
         </div>
       </div>
+      <PackShare {...share} />
       <div className="pack-actions">
         <button className="btn btn-sm" disabled={!pack.present || !!busy} onClick={() => run('tree', async () => openEditor(await read(), { readOnly: true }))}>
           <GitFork /> Arbre
@@ -196,13 +204,16 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
   const [order, setOrder] = useState<string[]>([])
   const [adding, setAdding] = useState(false)
   const [over, setOver] = useState(false)
-  const [size, setSize] = useState<number | null>(null)
+  const [usage, setUsage] = useState<Usage | null>(null)
+  const [capacity, setCapacity] = useState(DEFAULT_CAPACITY)
+  const [hovered, setHovered] = useState<string | null>(null)
 
   useEffect(() => setOrder(packs?.map((p) => p.uuid) ?? []), [packs])
   useEffect(() => {
     if (!device || !packs) return
     let alive = true
-    void Promise.all(packs.filter((p) => p.present).map((p) => device.packSize(p.uuid).catch(() => 0))).then((s) => alive && setSize(s.reduce((a, b) => a + b, 0)))
+    void device.usage().then((u) => alive && setUsage(u)).catch((e) => console.warn('Calcul de la mémoire impossible', e))
+    void store.capacity(device.info.serial).then((c) => alive && c && setCapacity(c))
     return () => {
       alive = false
     }
@@ -210,6 +221,7 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
 
   if (status !== 'connected' || !device) return <div className="page"><Connect /></div>
   const byId = new Map(packs?.map((p) => [p.uuid, p]))
+  const maxPack = Math.max(0, ...(usage ? [...usage.packs.values()] : []))
 
   const saveOrder = async () => {
     const before = packs?.map((p) => p.uuid).join()
@@ -260,13 +272,27 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
             <span className="chip">Firmware {device.info.firmware}</span>
             <span className="chip tabular">N° {device.info.serial}</span>
             <span className="chip chip-teal">{count(packs?.length ?? 0, 'histoire', 'histoires')}</span>
-            {size !== null && <span className="chip tabular">{formatSize(size)} utilisés</span>}
             {!device.info.deviceKey && <span className="chip chip-accent"><Sparkles /> Sans clé appareil</span>}
           </div>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={refresh}><RefreshCw /> Actualiser</button>
         <button className="btn btn-ghost btn-sm" onClick={disconnect}><Unplug /> Déconnecter</button>
       </motion.div>
+
+      {packs && (
+        <StorageCard
+          items={(order.map((id) => byId.get(id)).filter(Boolean) as PackInfo[]).map((p) => ({ id: p.uuid, title: p.title, size: usage?.packs.get(p.folder) ?? 0 }))}
+          other={usage ? usage.other + [...usage.packs].filter(([f]) => !packs.some((p) => p.folder === f)).reduce((n, [, v]) => n + v, 0) : 0}
+          loaded={!!usage}
+          capacity={capacity}
+          hovered={hovered}
+          onHover={setHovered}
+          onCapacity={(bytes) => {
+            setCapacity(bytes)
+            void store.saveCapacity(device.info.serial, bytes)
+          }}
+        />
+      )}
 
       {packs && packs.length === 0 && (
         <div className="card empty">
@@ -277,8 +303,15 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
       )}
       <Reorder.Group axis="y" values={order} onReorder={setOrder} className="pack-list" as="ul">
         <AnimatePresence initial={false}>
-          {order.map((id) => byId.get(id)).filter(Boolean).map((p) => (
-            <PackRow key={p!.uuid} pack={p!} onDragEnd={saveOrder} />
+          {order.map((id) => byId.get(id)).filter(Boolean).map((p, i) => (
+            <PackRow
+              key={p!.uuid}
+              pack={p!}
+              onDragEnd={saveOrder}
+              share={{ size: usage ? usage.packs.get(p!.folder) ?? 0 : undefined, capacity, max: maxPack, color: packColor(i) }}
+              highlight={hovered === null ? null : hovered === p!.uuid}
+              onHover={setHovered}
+            />
           ))}
         </AnimatePresence>
       </Reorder.Group>
