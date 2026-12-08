@@ -11,7 +11,9 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p worker/tsconfig.json",
     "test": "tsx test/menus.test.ts && tsx test/roundtrip.test.ts",
     "worker:dev": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "helper": "node helper/lunii-helper.mjs",
+    "helper:install": "bash helper/install.sh"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

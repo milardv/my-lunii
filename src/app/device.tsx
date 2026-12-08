@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { toast } from 'sonner'
 import { LuniiDevice, NotALuniiError, fsAccessSupported, type DevicePack } from '../lib/lunii/device'
 import { store } from '../lib/store'
+import { ejectLunii } from '../lib/helper'
 import { displayUrl } from '../lib/display'
 import { assetBlob, squareOne } from '../lib/pack'
 
@@ -107,12 +108,22 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
     setDevice(null)
     setPacks(null)
     setStatus(handle.current ? 'reconnect' : 'idle')
-    // A web page cannot unmount a drive: only the system can, and skipping it corrupts the Lunii's memory.
-    const command = 'udisksctl unmount -b $(findmnt -no SOURCE -T /media/$USER/LUNII)'
+    const id = toast.loading('Éjection de la Lunii…')
+    const result = await ejectLunii()
+    if (result?.ok) {
+      toast.success('Lunii éjectée : tu peux la débrancher', { id, description: result.poweredOff ? 'Sa mémoire est enregistrée et le port USB est coupé.' : 'Sa mémoire est enregistrée.' })
+      return
+    }
+    if (result) {
+      toast.error('Éjection impossible', { id, description: `${result.message}. Réessaie, ou utilise ⏏ dans le gestionnaire de fichiers.`, duration: 15000 })
+      return
+    }
+    // Helper not installed: a web page cannot unmount a drive by itself.
     toast('Éjecte la Lunii avant de la débrancher', {
+      id,
       duration: 30000,
-      description: 'Le navigateur ne peut pas le faire : clique sur ⏏ à côté de « LUNII » dans le gestionnaire de fichiers, ou lance la commande copiée. Débrancher sans éjecter abîme sa mémoire.',
-      action: { label: 'Copier la commande', onClick: () => void navigator.clipboard.writeText(command) },
+      description: 'Clique sur ⏏ à côté de « LUNII » dans le gestionnaire de fichiers. Pour que ce bouton le fasse tout seul, installe l’assistant : npm run helper:install (dans le dossier my-lunii).',
+      action: { label: 'Copier la commande', onClick: () => void navigator.clipboard.writeText('udisksctl unmount -b $(findmnt -no SOURCE -T /media/$USER/LUNII)') },
     })
   }, [])
 

@@ -23,6 +23,15 @@ L’accès à la Lunii nécessite **Chrome, Edge ou Brave sur ordinateur**. Bran
 
 > Fais une copie du lecteur avant la première écriture (`cp -a /media/$USER/LUNII ~/lunii-backup`).
 
+## Éjecter la Lunii
+
+Un navigateur ne peut pas démonter un lecteur, et débrancher la Lunii sans l’éjecter abîme sa mémoire (système de fichiers FAT). L’assistant local `helper/lunii-helper.mjs` le fait pour l’app : le bouton **Éjecter** de « Ma Lunii » l’appelle (`sync`, `udisksctl unmount`, puis coupure du port USB). Il n’écoute que sur `127.0.0.1:47321` et ne répond qu’aux origines de l’app.
+
+```bash
+npm run helper:install   # service utilisateur systemd, démarré avec la session
+npm run helper           # ou ponctuellement, au premier plan
+```
+
 ## Développement
 
 ```bash

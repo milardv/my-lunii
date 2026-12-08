@@ -10,6 +10,7 @@ import { exportZip, importZip, materialize } from '../lib/studio'
 import { store, type Draft } from '../lib/store'
 import { useAssetUrl } from '../lib/display'
 import { squareOne } from '../lib/pack'
+import { helperAvailable } from '../lib/helper'
 import { DEFAULT_CAPACITY, PackShare, StorageCard, packColor, type Usage } from './Storage'
 
 export function LuniiArt({ cover }: { cover?: string | null }) {
@@ -214,6 +215,8 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
   const [usage, setUsage] = useState<Usage | null>(null)
   const [capacity, setCapacity] = useState(DEFAULT_CAPACITY)
   const [hovered, setHovered] = useState<string | null>(null)
+  const [helper, setHelper] = useState<boolean | null>(null)
+  useEffect(() => void helperAvailable().then(setHelper), [device])
 
   useEffect(() => setOrder(packs?.map((p) => p.uuid) ?? []), [packs])
   useEffect(() => {
@@ -280,10 +283,11 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
             <span className="chip tabular">N° {device.info.serial}</span>
             <span className="chip chip-teal">{count(packs?.length ?? 0, 'histoire', 'histoires')}</span>
             {!device.info.deviceKey && <span className="chip chip-accent"><Sparkles /> Sans clé appareil</span>}
+            {helper === false && <span className="chip chip-accent" title="Lance « npm run helper:install » dans le dossier my-lunii pour que le bouton Éjecter suffise">Éjection : assistant non installé</span>}
           </div>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={refresh}><RefreshCw /> Actualiser</button>
-        <button className="btn btn-ghost btn-sm" onClick={disconnect}><Unplug /> Éjecter…</button>
+        <button className="btn btn-ghost btn-sm" onClick={disconnect}><Unplug /> Éjecter</button>
       </motion.div>
 
       {packs && (
