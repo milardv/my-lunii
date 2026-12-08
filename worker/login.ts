@@ -3,7 +3,10 @@ export const LOGIN_PAGE = /* html */ `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f7f4ee" />
+<meta name="theme-color" content="#14857a" />
+<link rel="icon" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <title>Ma Lunii</title>
 <style>
   :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
@@ -14,7 +17,7 @@ export const LOGIN_PAGE = /* html */ `<!doctype html>
     box-shadow: 0 1px 2px rgba(31,27,22,.06), 0 12px 40px rgba(31,27,22,.08);
     opacity: 1; transform: none; transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
   @starting-style { .card { opacity: 0; transform: translateY(8px) scale(.98); } }
-  .logo { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 18px; background: #f2b230; display: grid; place-items: center; font-size: 28px; }
+  .logo { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px; display: block; box-shadow: 0 6px 18px rgba(15,111,101,.25); }
   h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; }
   p { margin: 0 0 20px; color: #6e675e; font-size: 14px; }
   input { width: 100%; height: 52px; border: 0; border-radius: 14px; background: #f3efe7; font: inherit; font-size: 22px; text-align: center;
@@ -33,7 +36,7 @@ export const LOGIN_PAGE = /* html */ `<!doctype html>
 </head>
 <body>
   <form class="card" id="f">
-    <div class="logo">🌙</div>
+    <img class="logo" src="/favicon.svg" alt="" />
     <h1>Ma Lunii</h1>
     <p>Entre ton code pour accéder à la bibliothèque.</p>
     <input id="code" type="password" inputmode="numeric" autocomplete="current-password" autofocus aria-label="Code d'accès" />

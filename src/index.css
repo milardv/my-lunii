@@ -125,7 +125,7 @@ textarea.input { height: auto; min-height: 84px; padding: 10px 14px; resize: ver
   background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(12px) saturate(1.4);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: -0.02em; }
-.brand-mark { width: 34px; height: 34px; border-radius: 11px; background: var(--accent); display: grid; place-items: center; font-size: 18px; box-shadow: var(--shadow-sm); }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; box-shadow: var(--shadow-sm); flex-shrink: 0; }
 .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surface-2); margin: 0 auto; }
 .tab {
   position: relative; height: 34px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
@@ -472,3 +472,62 @@ input[type='range'] { width: 100%; accent-color: var(--teal); }
 .book { flex-direction: column; }
 .book-cover { width: 100%; padding: 16px; display: grid; place-items: center; }
 .book-screen { width: min(240px, 100%); }
+
+/* ---------- Mobile ---------- */
+.books { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+@media (hover: none) {
+  .node-add { opacity: 1; scale: 1; }
+}
+@media (max-width: 720px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .topbar { height: 56px; padding: 0 16px; padding-top: env(safe-area-inset-top); gap: 10px; }
+  .brand span { display: none; }
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; border-radius: 0; gap: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in oklab, var(--surface) 92%, transparent); backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 -1px 0 rgba(31, 27, 22, 0.06), 0 -8px 24px rgba(31, 27, 22, 0.06);
+  }
+  .tab { flex: 1; flex-direction: column; height: 52px; gap: 3px; padding: 0 4px; font-size: 11.5px; border-radius: 14px; }
+  .tab svg { width: 21px; height: 21px; }
+  .tab-pill { background: var(--accent-soft); box-shadow: none; }
+  .status { margin-left: auto; height: 34px; font-size: 12px; max-width: 46vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .page { padding: 16px 16px 32px; }
+  .page-head h1 { font-size: 26px; }
+  .page-head > .row, .page-head > div:last-child:not(:first-child) { width: 100%; flex-wrap: wrap; }
+  .page-head .input { width: 100% !important; }
+  .page-head > .row > div { flex: 1 1 100%; }
+  .btn-sm { height: 36px; }
+  .btn-sm.btn-icon { width: 36px; }
+  .hero { padding: 22px; }
+  .hero h1 { font-size: 28px; }
+  .device-card { flex-wrap: wrap; }
+  .storage-big { font-size: 24px; }
+  .notice { padding: 14px; }
+  .player { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .overlay { padding: 8px; align-items: end; }
+  .modal { padding: 18px; border-radius: 22px; max-height: calc(100dvh - 16px); }
+  .add-book { flex-direction: column; align-items: stretch; }
+  .section-h { margin-top: 28px; }
+  /* Editor */
+  .editor-bar { overflow-x: auto; height: 56px; padding: 0 8px; gap: 6px; scrollbar-width: none; }
+  .editor-bar::-webkit-scrollbar { display: none; }
+  .editor-title { min-width: 140px; font-size: 16px; }
+  .save-state { min-width: 0; }
+  .save-state span { font-size: 0; }
+  .inspector {
+    position: fixed; left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 72dvh; z-index: 45;
+    border-radius: 22px 22px 0 0; padding: 14px 18px calc(28px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(31, 27, 22, 0.18);
+  }
+  .inspector::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 99px; background: var(--surface-3); margin: 0 auto 8px; }
+  .react-flow__minimap { display: none; }
+  /* Simulator */
+  .sim-device { flex-direction: column; padding: 18px; gap: 18px; border-radius: 34px; width: 100%; }
+  .sim-screen { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 720px) {
+  /* backdrop-filter would make the fixed tab bar relative to the header */
+  .topbar { backdrop-filter: none; background: var(--bg); }
+}

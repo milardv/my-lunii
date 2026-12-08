@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 import { migrateDownloads } from './catalog/catalog'
 import { motion } from 'motion/react'
@@ -21,7 +21,18 @@ const TABS: { id: Tab; label: string; icon: typeof Usb }[] = [
   { id: 'atelier', label: 'Atelier', icon: Palette },
 ]
 
+const mobileQuery = typeof window !== 'undefined' ? window.matchMedia('(max-width: 720px)') : null
+const useMobile = () =>
+  useSyncExternalStore(
+    (l) => {
+      mobileQuery?.addEventListener('change', l)
+      return () => mobileQuery?.removeEventListener('change', l)
+    },
+    () => !!mobileQuery?.matches,
+  )
+
 function Shell() {
+  const mobile = useMobile()
   const [tab, setTab] = useState<Tab>('device')
   const { status, device, connect, reconnect } = useDevice()
   // Downloaded books made with older image rules are redrawn once, at startup.
@@ -38,7 +49,7 @@ function Shell() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden>🌙</span>
+          <img className="brand-mark" src="/logo.svg" alt="" />
           <span>Ma Lunii</span>
         </div>
         <nav className="tabs" role="tablist">
@@ -65,7 +76,7 @@ function Shell() {
       </motion.main>
       <Editor />
       <PlayerBar />
-      <Toaster position="bottom-right" richColors closeButton toastOptions={{ style: { borderRadius: 16 } }} />
+      <Toaster position={mobile ? 'top-center' : 'bottom-right'} richColors closeButton toastOptions={{ style: { borderRadius: 16 } }} />
     </div>
   )
 }

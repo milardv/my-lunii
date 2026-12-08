@@ -12,6 +12,7 @@ interface Env {
 const DAY = 86400
 const SESSION_DAYS = 30
 const ID = /^[0-9a-f-]{36}$/i
+const PUBLIC = /^\/(manifest\.webmanifest|favicon\.svg|logo\.svg|apple-touch-icon\.png|icon-[a-z0-9-]+\.png)$/
 const enc = new TextEncoder()
 
 const b64url = (buf: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
@@ -234,7 +235,8 @@ export default {
       }
       return cors(req, env, res)
     }
-    if (await validToken(env, tokenOf(req))) return env.ASSETS.fetch(req)
+    // Install files must be readable without the code: browsers fetch the manifest without cookies.
+    if (PUBLIC.test(url.pathname) || (await validToken(env, tokenOf(req)))) return env.ASSETS.fetch(req)
     if (req.method === 'GET' && (req.headers.get('accept') ?? '').includes('text/html'))
       return new Response(LOGIN_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })
     return text('Code requis', 401)
