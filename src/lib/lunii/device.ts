@@ -118,6 +118,16 @@ export class LuniiDevice {
     )
   }
 
+  /** When the pack was last written on the Lunii (date of its ni file), in ms. */
+  async installedAt(uuid: string): Promise<number> {
+    try {
+      const d = await dir(this.root, ['.content', folderOf(uuid)])
+      return (await (await d.getFileHandle('ni')).getFile()).lastModified
+    } catch {
+      return 0
+    }
+  }
+
   /** Returns a reason if the pack cannot be played, undefined if it looks complete. */
   async checkPack(uuid: string): Promise<string | undefined> {
     const base = `.content/${folderOf(uuid)}`

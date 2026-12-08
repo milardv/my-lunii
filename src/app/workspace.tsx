@@ -70,7 +70,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           }),
         )
         const draft = (await store.drafts()).find((d) => d.pack.uuid === pack.uuid)
-        await store.saveMeta(pack.uuid, { title, description: pack.story.description, imagesVersion: draft?.imagesVersion })
+        await store.saveMeta(pack.uuid, { title, description: pack.story.description, imagesVersion: draft?.imagesVersion, installedAt: Date.now() })
         toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Copie vérifiée. Éjecte la Lunii (icône ⏏ du gestionnaire de fichiers) avant de la débrancher.', duration: 8000 })
         await refresh()
         return true
@@ -106,6 +106,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <WorkspaceContext.Provider value={{ session, openEditor, closeEditor: () => setSession(null), install, upload }}>{children}</WorkspaceContext.Provider>
+    <WorkspaceContext.Provider value={{ session, openEditor, closeEditor: () => {
+          setSession(null)
+          // The draft may have changed: Ma Lunii recomputes which packs can be updated.
+          window.dispatchEvent(new Event('my-lunii:drafts-changed'))
+        }, install, upload }}>{children}</WorkspaceContext.Provider>
   )
 }

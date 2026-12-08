@@ -114,7 +114,7 @@ function PackRow({ pack, onDragEnd, share, highlight, onHover }: { pack: PackInf
         <div className="meta-chips">
           {pack.official ? <span className="chip chip-accent">Officielle</span> : <span className="chip chip-teal">Perso</span>}
           {!pack.present && <span className="chip chip-danger">Fichiers manquants</span>}
-          {pack.update && !pack.broken && <span className="chip chip-accent">Nouvelles images disponibles</span>}
+          {pack.update && !pack.broken && <span className="chip chip-accent">Version plus récente sur cet ordinateur</span>}
           {pack.broken && <span className="chip chip-danger" title={pack.broken}>Copie incomplète : invisible sur la Lunii</span>}
           <span className="chip tabular">{pack.folder}</span>
         </div>
@@ -122,7 +122,7 @@ function PackRow({ pack, onDragEnd, share, highlight, onHover }: { pack: PackInf
       <PackShare {...share} />
       <div className="pack-actions">
         {(pack.update || (pack.broken && pack.local)) && (
-          <button className="btn btn-sm btn-accent" disabled={!!busy} onClick={() => run('update', async () => install((pack.update ?? pack.local)!.pack))} title="Recopier la version de cet ordinateur">
+          <button className="btn btn-sm btn-accent" disabled={!!busy} onClick={() => run('update', async () => install((pack.update ?? pack.local)!.pack))} title={`Recopier la version de l’atelier (modifiée le ${new Date((pack.update ?? pack.local)!.updatedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })})`}>
             <RefreshCw /> {pack.broken ? 'Réparer' : 'Mettre à jour'}
           </button>
         )}

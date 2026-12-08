@@ -55,8 +55,13 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
             console.warn('Lecture du pack impossible', p.uuid, e)
           }
         }
-        const local = drafts.find((x) => x.pack.uuid === p.uuid)
-        const update = local?.bookId && (local.imagesVersion ?? 0) > (meta?.imagesVersion ?? 1) ? local : undefined
+        // Newest local copy of this pack (Atelier draft or downloaded book).
+        const local = drafts.filter((x) => x.pack.uuid === p.uuid).sort((a, b) => b.updatedAt - a.updatedAt)[0]
+        // Install time recorded by the app; else the file date (FAT: 2 s precision, time zone may vary).
+        const installed = meta?.installedAt ?? (p.present ? await d.installedAt(p.uuid) : 0)
+        const newer = !!local && local.updatedAt > installed + 5000
+        const images = !!local?.bookId && (local.imagesVersion ?? 0) > (meta?.imagesVersion ?? 1)
+        const update = local && (newer || images) ? local : undefined
         return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta, update, local }
       }),
     )
