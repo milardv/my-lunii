@@ -52,8 +52,15 @@ export function toFlow(story: Story, selected: string | null, issues: Set<string
     })),
   ]
   const edges: Edge[] = []
+  const x = new Map<string, number>([...story.stageNodes.map((s) => [s.uuid, s.position?.x ?? 0] as const), ...story.actionNodes.map((a) => [a.id, a.position?.x ?? 0] as const)])
   for (const s of story.stageNodes) {
-    if (s.okTransition) edges.push({ id: `ok:${s.uuid}`, source: s.uuid, target: s.okTransition.actionNode, sourceHandle: 'ok', animated: s.controlSettings.autoplay })
+    if (!s.okTransition) continue
+    // Links going back to an earlier menu (end of an episode) stay discreet unless the screen is selected.
+    const back = (x.get(s.okTransition.actionNode) ?? 0) < (x.get(s.uuid) ?? 0) - 40
+    if (back && s.uuid !== selected) edges.push({ id: `ok:${s.uuid}`, source: s.uuid, target: s.okTransition.actionNode, sourceHandle: 'ok', className: 'edge-back', selectable: false })
+    else edges.push({ id: `ok:${s.uuid}`, source: s.uuid, target: s.okTransition.actionNode, sourceHandle: 'ok', animated: s.controlSettings.autoplay })
+  }
+  for (const s of story.stageNodes) {
     if (s.homeTransition && s.uuid === selected) edges.push({ id: `home:${s.uuid}`, source: s.uuid, target: s.homeTransition.actionNode, sourceHandle: 'home', className: 'edge-home', selectable: false })
   }
   for (const a of story.actionNodes)

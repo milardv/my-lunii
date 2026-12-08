@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Toaster } from 'sonner'
-import { Library, Palette, Usb } from 'lucide-react'
+import { Compass, Library, Palette, Usb } from 'lucide-react'
 import { DeviceProvider, useDevice } from './app/device'
 import { WorkspaceProvider } from './app/workspace'
 import { DeviceView } from './features/DeviceView'
 import { LibraryView } from './features/LibraryView'
 import { AtelierView } from './features/AtelierView'
+import { DiscoverView } from './features/DiscoverView'
 import { Editor } from './editor/Editor'
 import { PlayerBar } from './components/PlayerBar'
 
-type Tab = 'device' | 'library' | 'atelier'
+type Tab = 'device' | 'discover' | 'library' | 'atelier'
 const TABS: { id: Tab; label: string; icon: typeof Usb }[] = [
   { id: 'device', label: 'Ma Lunii', icon: Usb },
+  { id: 'discover', label: 'Découvrir', icon: Compass },
   { id: 'library', label: 'Bibliothèque', icon: Library },
   { id: 'atelier', label: 'Atelier', icon: Palette },
 ]
@@ -46,6 +48,7 @@ function Shell() {
       </header>
       <motion.main key={tab} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}>
         {tab === 'device' && <DeviceView goLibrary={() => setTab('library')} />}
+        {tab === 'discover' && <DiscoverView />}
         {tab === 'library' && <LibraryView />}
         {tab === 'atelier' && <AtelierView />}
       </motion.main>

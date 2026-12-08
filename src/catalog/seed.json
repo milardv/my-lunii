@@ -1,0 +1,3280 @@
+[
+ {
+  "id": "contes_temps_passe_librivox",
+  "title": "Histoires ou Contes du temps passé avec des moralités",
+  "author": "Charles Perrault",
+  "summary": "Le Petit Chaperon rouge, Cendrillon, le Chat botté, le Petit Poucet…",
+  "age": "5+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/contes_temps_passe_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 9164,
+  "downloadSize": 73364702,
+  "chapters": [
+   {
+    "title": "À mademoiselle",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_01_perrault_64kb.mp3",
+    "size": 1185007,
+    "duration": 148
+   },
+   {
+    "title": "Le petit chaperon rouge",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_02_perrault_64kb.mp3",
+    "size": 2471696,
+    "duration": 308
+   },
+   {
+    "title": "Les fées",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_03_perrault_64kb.mp3",
+    "size": 2735838,
+    "duration": 341
+   },
+   {
+    "title": "La barbe bleue",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_04_perrault_64kb.mp3",
+    "size": 5311511,
+    "duration": 663
+   },
+   {
+    "title": "La belle au bois dormant",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_05_perrault_64kb.mp3",
+    "size": 8796465,
+    "duration": 1099
+   },
+   {
+    "title": "Le chat botté ou le maître chat",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_06_perrault_64kb.mp3",
+    "size": 4576561,
+    "duration": 572
+   },
+   {
+    "title": "Cendrillon ou la petite pantoufle de verre",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_07_perrault_64kb.mp3",
+    "size": 6135337,
+    "duration": 766
+   },
+   {
+    "title": "Riquet à la houpe",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_08_perrault_64kb.mp3",
+    "size": 6825578,
+    "duration": 853
+   },
+   {
+    "title": "Le petit poucet",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_09_perrault_64kb.mp3",
+    "size": 9770509,
+    "duration": 1221
+   },
+   {
+    "title": "L'adroite princesse, 1ère partie",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_10_a_perrault_64kb.mp3",
+    "size": 13263246,
+    "duration": 1657
+   },
+   {
+    "title": "L'adroite princesse, 2ème partie",
+    "url": "https://archive.org/download/contes_temps_passe_librivox/contes_du_temps_passe_10_b_perrault_64kb.mp3",
+    "size": 12292954,
+    "duration": 1536
+   }
+  ]
+ },
+ {
+  "id": "contes_en_vers_librivox",
+  "title": "Contes en vers",
+  "author": "Charles Perrault",
+  "summary": "Peau d’Âne, Grisélidis et les Souhaits ridicules, en vers.",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/contes_en_vers_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 4125,
+  "downloadSize": 33024143,
+  "chapters": [
+   {
+    "title": "1 a - Griselidis",
+    "url": "https://archive.org/download/contes_en_vers_librivox/contes_en_vers_1_a_perrault_64kb.mp3",
+    "size": 8683647,
+    "duration": 1085
+   },
+   {
+    "title": "1 b - Griselidis",
+    "url": "https://archive.org/download/contes_en_vers_librivox/contes_en_vers_1_b_perrault_64kb.mp3",
+    "size": 8903284,
+    "duration": 1112
+   },
+   {
+    "title": "2 - À monsieur en envoyant Griselidis",
+    "url": "https://archive.org/download/contes_en_vers_librivox/contes_en_vers_2_perrault_64kb.mp3",
+    "size": 2539365,
+    "duration": 317
+   },
+   {
+    "title": "3 - Peau d'âne",
+    "url": "https://archive.org/download/contes_en_vers_librivox/contes_en_vers_3_perrault_64kb.mp3",
+    "size": 9922478,
+    "duration": 1240
+   },
+   {
+    "title": "4 - Les souhaits ridicules",
+    "url": "https://archive.org/download/contes_en_vers_librivox/contes_en_vers_4_perrault_64kb.mp3",
+    "size": 2975369,
+    "duration": 371
+   }
+  ]
+ },
+ {
+  "id": "contesethistoirespreferesdesenfants_001_1003_librivox",
+  "title": "Il etait une fois... - 001 (contes pour enfants)",
+  "author": "Various",
+  "summary": "Recueil de contes pour enfants, lus par plusieurs voix.",
+  "age": "4+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/contesethistoirespreferesdesenfants_001_1003_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Caroline Sophie",
+    "Stanley",
+    "ani poirier",
+    "Fanny RW",
+    "Nadine Eckert-Boulet",
+    "Kalynda",
+    "Ezwa"
+   ]
+  },
+  "duration": 14388,
+  "downloadSize": 115205111,
+  "chapters": [
+   {
+    "title": "Tom Pouce",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_01_tompouce_64kb.mp3",
+    "size": 5957272,
+    "duration": 744
+   },
+   {
+    "title": "Le Petit chaperon rouge",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_02_petitchaperonrouge_64kb.mp3",
+    "size": 2861665,
+    "duration": 357
+   },
+   {
+    "title": "Les Nains magiques",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_03_nainsmagiques_64kb.mp3",
+    "size": 2781418,
+    "duration": 347
+   },
+   {
+    "title": "La Princesse au petit pois",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_04_princessepetitpois_64kb.mp3",
+    "size": 1472170,
+    "duration": 183
+   },
+   {
+    "title": "Le Chat botté",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_05_chatbotte_64kb.mp3",
+    "size": 4408731,
+    "duration": 551
+   },
+   {
+    "title": "Le Renard et le chat",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_06_renardetlechat_64kb.mp3",
+    "size": 1895764,
+    "duration": 236
+   },
+   {
+    "title": "Le Vilain petit canard",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_07_vilainpetitcanard_64kb.mp3",
+    "size": 8526690,
+    "duration": 1065
+   },
+   {
+    "title": "Cendrillon",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_08_cendrillon_64kb.mp3",
+    "size": 6297486,
+    "duration": 787
+   },
+   {
+    "title": "Les Coureurs",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_09_coureurs_64kb.mp3",
+    "size": 3661217,
+    "duration": 457
+   },
+   {
+    "title": "Le Petit pâtre",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_10_petitpatre_64kb.mp3",
+    "size": 1680300,
+    "duration": 209
+   },
+   {
+    "title": "Les Habits neufs du grand-duc",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_11_habitsneufsgrandduc_64kb.mp3",
+    "size": 5490641,
+    "duration": 686
+   },
+   {
+    "title": "La Douce bouillie",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_12_doucebouillie_64kb.mp3",
+    "size": 2048943,
+    "duration": 256
+   },
+   {
+    "title": "Cinq dans une cosse de pois",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_13_cinqdanscossepois_64kb.mp3",
+    "size": 3952550,
+    "duration": 493
+   },
+   {
+    "title": "Les Fées",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_14_fees_64kb.mp3",
+    "size": 3857438,
+    "duration": 482
+   },
+   {
+    "title": "Les Musiciens de la ville de Brême",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_15_musiciensvillebreme_64kb.mp3",
+    "size": 3881294,
+    "duration": 485
+   },
+   {
+    "title": "Le Stoïque soldat de plomb",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_16_stoiquesoldatplomb_64kb.mp3",
+    "size": 4711980,
+    "duration": 588
+   },
+   {
+    "title": "L'Oiseau bleu",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_17_oiseaubleu_64kb.mp3",
+    "size": 31430000,
+    "duration": 3928
+   },
+   {
+    "title": "La Table, l'âne et le bâton merveilleux",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_18_tableanebatonmerveilleux_64kb.mp3",
+    "size": 10176181,
+    "duration": 1271
+   },
+   {
+    "title": "Petit frère et petite sœur",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_19_petitfrerepetitesoeur_64kb.mp3",
+    "size": 6990067,
+    "duration": 873
+   },
+   {
+    "title": "La Dame Hollé",
+    "url": "https://archive.org/download/contesethistoirespreferesdesenfants_001_1003_librivox/contes001_20_dameholle_64kb.mp3",
+    "size": 3123304,
+    "duration": 390
+   }
+  ]
+ },
+ {
+  "id": "contes_iletaitunefois_002_1104_librivox",
+  "title": "Il était une fois... - 002 (contes pour enfants)",
+  "author": "Various",
+  "summary": "Deuxième recueil de contes pour enfants, plusieurs voix.",
+  "age": "4+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/contes_iletaitunefois_002_1104_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Kalynda",
+    "Ezwa",
+    "Nadine Eckert-Boulet",
+    "Kaviraf",
+    "Nathalie Mussard",
+    "Caroline Sophie",
+    "jbcampo"
+   ]
+  },
+  "duration": 12101,
+  "downloadSize": 96898871,
+  "chapters": [
+   {
+    "title": "Belle au bois dormant, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_01_belleboisdormant_64kb.mp3",
+    "size": 5710849,
+    "duration": 713
+   },
+   {
+    "title": "Jean le chanceux",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_02_jeanchanceux_64kb.mp3",
+    "size": 5607611,
+    "duration": 700
+   },
+   {
+    "title": "Malle volante, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_03_mallevolante_64kb.mp3",
+    "size": 5753480,
+    "duration": 719
+   },
+   {
+    "title": "Araignée et la puce, L'",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_04_araigneepuce_64kb.mp3",
+    "size": 2033648,
+    "duration": 254
+   },
+   {
+    "title": "Aiguille à repriser, L'",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_05_aiguilleareprise_64kb.mp3",
+    "size": 5433747,
+    "duration": 679
+   },
+   {
+    "title": "Reine des abeilles, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_06_reineabeilles_64kb.mp3",
+    "size": 2487342,
+    "duration": 310
+   },
+   {
+    "title": "Riquet à la houppe",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_07_ricquethouppe_64kb.mp3",
+    "size": 2025698,
+    "duration": 253
+   },
+   {
+    "title": "Présents des gnomes, Les",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_08_presentsgnomes_64kb.mp3",
+    "size": 2845536,
+    "duration": 355
+   },
+   {
+    "title": "Lièvre et le hérisson, Le",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_09_lievreherisson_64kb.mp3",
+    "size": 5135117,
+    "duration": 641
+   },
+   {
+    "title": "Petite fille aux allumettes, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_10_petitefilleallumettes_64kb.mp3",
+    "size": 2468961,
+    "duration": 308
+   },
+   {
+    "title": "Trois frères, Les",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_11_troisfreres_64kb.mp3",
+    "size": 2878547,
+    "duration": 359
+   },
+   {
+    "title": "Plume et l'encrier, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_12_plumeencrier_64kb.mp3",
+    "size": 2641570,
+    "duration": 330
+   },
+   {
+    "title": "Ours et le roitelet, L'",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_13_oursroitelet_64kb.mp3",
+    "size": 2597683,
+    "duration": 324
+   },
+   {
+    "title": "Grand Claus et petit Claus",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_14_grandclauspetitclaus_64kb.mp3",
+    "size": 10718217,
+    "duration": 1339
+   },
+   {
+    "title": "Roi de la montagne d'or, Le",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_15_roimontagneor_64kb.mp3",
+    "size": 7302445,
+    "duration": 912
+   },
+   {
+    "title": "Juge habile, Le",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_16_jugehabile_64kb.mp3",
+    "size": 3569212,
+    "duration": 446
+   },
+   {
+    "title": "Sept chevreax, Les",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_17_huitchevreaux_64kb.mp3",
+    "size": 3948309,
+    "duration": 493
+   },
+   {
+    "title": "Histoire de Koli",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_18_histoirekoli_64kb.mp3",
+    "size": 5196751,
+    "duration": 649
+   },
+   {
+    "title": "Terre et la comète, La",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_19_terrecomete_64kb.mp3",
+    "size": 11046299,
+    "duration": 1380
+   },
+   {
+    "title": "Ourashima Taro et la déesse de l'Océan",
+    "url": "https://archive.org/download/contes_iletaitunefois_002_1104_librivox/contes002_20_ourashimatarodeesseocean_64kb.mp3",
+    "size": 7497849,
+    "duration": 937
+   }
+  ]
+ },
+ {
+  "id": "nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox",
+  "title": "Nouveaux contes de fees pour les petits enfants",
+  "author": "Comtesse Sophie de Segur",
+  "summary": "Contes de fées de la Comtesse de Ségur.",
+  "age": "5+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 19719,
+  "downloadSize": 157820049,
+  "chapters": [
+   {
+    "title": "Histoire de Blondine, de Bonne-Biche et de Beau-Minon - 1e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_01_segur_64kb.mp3",
+    "size": 8014438,
+    "duration": 1001
+   },
+   {
+    "title": "2e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_02_segur_64kb.mp3",
+    "size": 10177795,
+    "duration": 1272
+   },
+   {
+    "title": "3e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_03_segur_64kb.mp3",
+    "size": 9624626,
+    "duration": 1203
+   },
+   {
+    "title": "4e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_04_segur_64kb.mp3",
+    "size": 6990020,
+    "duration": 873
+   },
+   {
+    "title": "Le bon petit Henri - 1e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_05_segur_64kb.mp3",
+    "size": 7866954,
+    "duration": 983
+   },
+   {
+    "title": "2e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_06_segur_64kb.mp3",
+    "size": 9107875,
+    "duration": 1138
+   },
+   {
+    "title": "Histoire de la princesse Rosette - 1e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_07_segur_64kb.mp3",
+    "size": 7481746,
+    "duration": 935
+   },
+   {
+    "title": "2e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_08_segur_64kb.mp3",
+    "size": 8087578,
+    "duration": 1010
+   },
+   {
+    "title": "3e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_09_segur_64kb.mp3",
+    "size": 6544681,
+    "duration": 818
+   },
+   {
+    "title": "La petite souris grise - 1e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_10_segur_64kb.mp3",
+    "size": 10826105,
+    "duration": 1353
+   },
+   {
+    "title": "2e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_11_segur_64kb.mp3",
+    "size": 10249531,
+    "duration": 1281
+   },
+   {
+    "title": "Ourson - 1e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_12_segur_64kb.mp3",
+    "size": 5070389,
+    "duration": 633
+   },
+   {
+    "title": "2e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_13_segur_64kb.mp3",
+    "size": 8232251,
+    "duration": 1029
+   },
+   {
+    "title": "3e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_14_segur_64kb.mp3",
+    "size": 9317900,
+    "duration": 1164
+   },
+   {
+    "title": "4e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_15_segur_64kb.mp3",
+    "size": 8970367,
+    "duration": 1121
+   },
+   {
+    "title": "5e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_16_segur_64kb.mp3",
+    "size": 6993629,
+    "duration": 874
+   },
+   {
+    "title": "6e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_17_segur_64kb.mp3",
+    "size": 9195020,
+    "duration": 1149
+   },
+   {
+    "title": "7e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_18_segur_64kb.mp3",
+    "size": 9159075,
+    "duration": 1144
+   },
+   {
+    "title": "8e partie",
+    "url": "https://archive.org/download/nouveaux_contes_de_fees_pour_les_petits_enfants_ezwa_0810_librivox/nvxcontesdefees_19_segur_64kb.mp3",
+    "size": 5910069,
+    "duration": 738
+   }
+  ]
+ },
+ {
+  "id": "contesdumagasindesenfants_1002_librivox",
+  "title": "Contes du Magasin des enfants",
+  "author": "Jeanne Marie Leprince de Beaumont",
+  "summary": "Contes de Madame Leprince de Beaumont, dont La Belle et la Bête.",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/contesdumagasindesenfants_1002_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa",
+    "Aldor"
+   ]
+  },
+  "duration": 15925,
+  "downloadSize": 127475784,
+  "chapters": [
+   {
+    "title": "Le Prince Chéri",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_01_cheri_leprince_64kb.mp3",
+    "size": 13765126,
+    "duration": 1720
+   },
+   {
+    "title": "La Curiosité",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_02_curiosite_leprince_64kb.mp3",
+    "size": 2396634,
+    "duration": 299
+   },
+   {
+    "title": "La Belle et la Bête",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_03_bellebete_leprince_64kb.mp3",
+    "size": 15949594,
+    "duration": 1993
+   },
+   {
+    "title": "Le Prince Fatal et le Prince Fortuné",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_04_fatalfortune_leprince_64kb.mp3",
+    "size": 9919087,
+    "duration": 1239
+   },
+   {
+    "title": "Le Prince Charmant",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_05_charmant_leprince_64kb.mp3",
+    "size": 7844529,
+    "duration": 980
+   },
+   {
+    "title": "La Veuve et ses deux filles",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_06_veuve2filles_leprince_64kb.mp3",
+    "size": 5333021,
+    "duration": 666
+   },
+   {
+    "title": "Le Prince Désir",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_07_desir_leprince_64kb.mp3",
+    "size": 6774550,
+    "duration": 846
+   },
+   {
+    "title": "Aurore et Aimée",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_08_auroreaimee_leprince_64kb.mp3",
+    "size": 9330579,
+    "duration": 1166
+   },
+   {
+    "title": "Conte des trois souhaits",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_09_3souhaits_leprince_64kb.mp3",
+    "size": 2313263,
+    "duration": 289
+   },
+   {
+    "title": "Conte du pêcheur et du voyageur",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_10_pecheurvoyageur_leprince_64kb.mp3",
+    "size": 5359774,
+    "duration": 669
+   },
+   {
+    "title": "Joliette",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_11_joliette_leprince_64kb.mp3",
+    "size": 7415065,
+    "duration": 926
+   },
+   {
+    "title": "Le Prince Tity - 1",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_12_tity_1_leprince_64kb.mp3",
+    "size": 11027706,
+    "duration": 1378
+   },
+   {
+    "title": "Le Prince Tity - 2",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_13_tity_2_leprince_64kb.mp3",
+    "size": 12546360,
+    "duration": 1568
+   },
+   {
+    "title": "Le Prince Spirituel",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_14_spirituel_leprince_64kb.mp3",
+    "size": 6723981,
+    "duration": 840
+   },
+   {
+    "title": "Belote et Laidronette",
+    "url": "https://archive.org/download/contesdumagasindesenfants_1002_librivox/contes_15_belotelaidronette_leprince_64kb.mp3",
+    "size": 10776515,
+    "duration": 1346
+   }
+  ]
+ },
+ {
+  "id": "labelleetlabete_ezwa_1004_librivox",
+  "title": "La Belle et la Bete",
+  "author": "Gabrielle-Suzanne Barbot Gallon de Villeneuve",
+  "summary": "La version originale et longue de La Belle et la Bête.",
+  "age": "7+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/labelleetlabete_ezwa_1004_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 15071,
+  "downloadSize": 120631585,
+  "chapters": [
+   {
+    "title": "Partie 01",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_01_villeneuve_64kb.mp3",
+    "size": 8727224,
+    "duration": 1090
+   },
+   {
+    "title": "Partie 02",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_02_villeneuve_64kb.mp3",
+    "size": 8331835,
+    "duration": 1041
+   },
+   {
+    "title": "Partie 03",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_03_villeneuve_64kb.mp3",
+    "size": 8762960,
+    "duration": 1095
+   },
+   {
+    "title": "Partie 04",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_04_villeneuve_64kb.mp3",
+    "size": 8609778,
+    "duration": 1076
+   },
+   {
+    "title": "Partie 05",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_05_villeneuve_64kb.mp3",
+    "size": 8703401,
+    "duration": 1087
+   },
+   {
+    "title": "Partie 06",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_06_villeneuve_64kb.mp3",
+    "size": 7955881,
+    "duration": 994
+   },
+   {
+    "title": "Partie 07",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_07_villeneuve_64kb.mp3",
+    "size": 7758186,
+    "duration": 969
+   },
+   {
+    "title": "Partie 08",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_08_villeneuve_64kb.mp3",
+    "size": 8948534,
+    "duration": 1118
+   },
+   {
+    "title": "Partie 09",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_09_villeneuve_64kb.mp3",
+    "size": 8057027,
+    "duration": 1007
+   },
+   {
+    "title": "Partie 10",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_10_villeneuve_64kb.mp3",
+    "size": 8539979,
+    "duration": 1067
+   },
+   {
+    "title": "Partie 11",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_11_villeneuve_64kb.mp3",
+    "size": 7826731,
+    "duration": 978
+   },
+   {
+    "title": "Partie 12",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_12_villeneuve_64kb.mp3",
+    "size": 7221735,
+    "duration": 902
+   },
+   {
+    "title": "Partie 13",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_13_villeneuve_64kb.mp3",
+    "size": 7675012,
+    "duration": 959
+   },
+   {
+    "title": "Partie 14",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_14_villeneuve_64kb.mp3",
+    "size": 7107423,
+    "duration": 888
+   },
+   {
+    "title": "Partie 15",
+    "url": "https://archive.org/download/labelleetlabete_ezwa_1004_librivox/labelleetlabete_15_villeneuve_64kb.mp3",
+    "size": 6405879,
+    "duration": 800
+   }
+  ]
+ },
+ {
+  "id": "compilation_de_contes_1904_librivox",
+  "title": "Compilation de Contes",
+  "author": "Madame d' Aulnoy",
+  "summary": "Contes de fées de Madame d’Aulnoy (L’Oiseau bleu, La Chatte blanche…).",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/compilation_de_contes_1904_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Christiane Jehanne"
+   ]
+  },
+  "duration": 21974,
+  "downloadSize": 176779393,
+  "chapters": [
+   {
+    "title": "Gracieuse et Percinet",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_01_daulnoy_64kb.mp3",
+    "size": 23388934,
+    "duration": 2909
+   },
+   {
+    "title": "Finette Cendron",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_02_daulnoy_64kb.mp3",
+    "size": 19236116,
+    "duration": 2391
+   },
+   {
+    "title": "Le Nain jaune",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_03_daulnoy_64kb.mp3",
+    "size": 22149693,
+    "duration": 2755
+   },
+   {
+    "title": "La Biche au bois",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_04_daulnoy_64kb.mp3",
+    "size": 15525530,
+    "duration": 1927
+   },
+   {
+    "title": "La Biche au bois, suite",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_05_daulnoy_64kb.mp3",
+    "size": 21877549,
+    "duration": 2721
+   },
+   {
+    "title": "La Chatte blanche",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_06_daulnoy_64kb.mp3",
+    "size": 23707524,
+    "duration": 2949
+   },
+   {
+    "title": "La Chatte blanche, suite",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_07_daulnoy_64kb.mp3",
+    "size": 14541515,
+    "duration": 1805
+   },
+   {
+    "title": "Le Prince Lutin",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_08_daulnoy_64kb.mp3",
+    "size": 23105059,
+    "duration": 2874
+   },
+   {
+    "title": "Le Prince Lutin, suite",
+    "url": "https://archive.org/download/compilation_de_contes_1904_librivox/contes_09_daulnoy_64kb.mp3",
+    "size": 13247473,
+    "duration": 1643
+   }
+  ]
+ },
+ {
+  "id": "abcpetitscontes_1609_librivox",
+  "title": "ABC: Petits Contes",
+  "author": "Jules Lemaître",
+  "summary": "Petits contes courts, un par lettre de l’alphabet.",
+  "age": "5+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/abcpetitscontes_1609_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Sonia"
+   ]
+  },
+  "duration": 2748,
+  "downloadSize": 24271872,
+  "chapters": [
+   {
+    "title": "Préface",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_01_lemaitre_64kb.mp3",
+    "size": 1674240,
+    "duration": 198
+   },
+   {
+    "title": "Âne",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_02_lemaitre_64kb.mp3",
+    "size": 582144,
+    "duration": 62
+   },
+   {
+    "title": "Bélier",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_03_lemaitre_64kb.mp3",
+    "size": 933888,
+    "duration": 106
+   },
+   {
+    "title": "Canard",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_04_lemaitre_64kb.mp3",
+    "size": 1890816,
+    "duration": 225
+   },
+   {
+    "title": "Demoiselle",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_05_lemaitre_64kb.mp3",
+    "size": 494080,
+    "duration": 51
+   },
+   {
+    "title": "Escargot",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_06_lemaitre_64kb.mp3",
+    "size": 845824,
+    "duration": 95
+   },
+   {
+    "title": "Fourmi",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_07_lemaitre_64kb.mp3",
+    "size": 1037824,
+    "duration": 119
+   },
+   {
+    "title": "Gâteau",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_08_lemaitre_64kb.mp3",
+    "size": 505856,
+    "duration": 52
+   },
+   {
+    "title": "Hirondelle",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_09_lemaitre_64kb.mp3",
+    "size": 709632,
+    "duration": 78
+   },
+   {
+    "title": "Ibis",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_10_lemaitre_64kb.mp3",
+    "size": 929280,
+    "duration": 105
+   },
+   {
+    "title": "Jouets",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_11_lemaitre_64kb.mp3",
+    "size": 622080,
+    "duration": 67
+   },
+   {
+    "title": "Kangourou",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_12_lemaitre_64kb.mp3",
+    "size": 673280,
+    "duration": 73
+   },
+   {
+    "title": "Loup",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_13_lemaitre_64kb.mp3",
+    "size": 1385472,
+    "duration": 162
+   },
+   {
+    "title": "Moineau",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_14_lemaitre_64kb.mp3",
+    "size": 845824,
+    "duration": 95
+   },
+   {
+    "title": "Neige",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_15_lemaitre_64kb.mp3",
+    "size": 873472,
+    "duration": 98
+   },
+   {
+    "title": "Oreille",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_16_lemaitre_64kb.mp3",
+    "size": 1290240,
+    "duration": 150
+   },
+   {
+    "title": "Pois",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_17_lemaitre_64kb.mp3",
+    "size": 853504,
+    "duration": 96
+   },
+   {
+    "title": "Queue",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_18_lemaitre_64kb.mp3",
+    "size": 1101824,
+    "duration": 127
+   },
+   {
+    "title": "Rossignol",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_19_lemaitre_64kb.mp3",
+    "size": 983552,
+    "duration": 112
+   },
+   {
+    "title": "Sapin",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_20_lemaitre_64kb.mp3",
+    "size": 917504,
+    "duration": 104
+   },
+   {
+    "title": "Tortue",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_21_lemaitre_64kb.mp3",
+    "size": 1209856,
+    "duration": 140
+   },
+   {
+    "title": "Univers",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_22_lemaitre_64kb.mp3",
+    "size": 584192,
+    "duration": 62
+   },
+   {
+    "title": "Violettes",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_23_lemaitre_64kb.mp3",
+    "size": 1225728,
+    "duration": 142
+   },
+   {
+    "title": "Xavier",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_24_lemaitre_64kb.mp3",
+    "size": 712704,
+    "duration": 78
+   },
+   {
+    "title": "Yvonne",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_25_lemaitre_64kb.mp3",
+    "size": 946176,
+    "duration": 107
+   },
+   {
+    "title": "Zéro",
+    "url": "https://archive.org/download/abcpetitscontes_1609_librivox/abcpetitscontes_26_lemaitre_64kb.mp3",
+    "size": 442880,
+    "duration": 44
+   }
+  ]
+ },
+ {
+  "id": "fables_lafontaine_01_librivox",
+  "title": "Fables de La Fontaine, livre 01",
+  "author": "Jean de La Fontaine",
+  "summary": "La Cigale et la Fourmi, Le Corbeau et le Renard… (livre 1).",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/fables_lafontaine_01_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa",
+    "Faris",
+    "Claire Goget",
+    "Karen Savage",
+    "Christina Zhu",
+    "Susan Denney"
+   ]
+  },
+  "duration": 2625,
+  "downloadSize": 21087858,
+  "chapters": [
+   {
+    "title": "À Monseigneur le Dauphin",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_00_lafontaine_64kb.mp3",
+    "size": 582095,
+    "duration": 72
+   },
+   {
+    "title": "La Cigale et la Fourmi",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_01_lafontaine_64kb.mp3",
+    "size": 569129,
+    "duration": 71
+   },
+   {
+    "title": "Le Corbeau et le Renard",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_02_lafontaine_64kb.mp3",
+    "size": 665052,
+    "duration": 83
+   },
+   {
+    "title": "La Grenouille qui veut se faire aussi grosse que le Boeuf",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_03_lafontaine_64kb.mp3",
+    "size": 572299,
+    "duration": 71
+   },
+   {
+    "title": "Les deux Mulets",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_04_lafontaine_64kb.mp3",
+    "size": 695346,
+    "duration": 86
+   },
+   {
+    "title": "Le Loup et le Chien",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_05_lafontaine_64kb.mp3",
+    "size": 1304316,
+    "duration": 163
+   },
+   {
+    "title": "La Génisse, la Chèvre et la Brebis en société avec l",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_06_lafontaine_64kb.mp3",
+    "size": 810130,
+    "duration": 101
+   },
+   {
+    "title": "La Besace",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_07_lafontaine_64kb.mp3",
+    "size": 1088639,
+    "duration": 136
+   },
+   {
+    "title": "L'Hirondelle et les petits Oiseaux",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_08_lafontaine_64kb.mp3",
+    "size": 1623652,
+    "duration": 202
+   },
+   {
+    "title": "Le Rat de ville et le Rat des champs",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_09_lafontaine_64kb.mp3",
+    "size": 683665,
+    "duration": 85
+   },
+   {
+    "title": "Le Loup et l'Agneau",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_10_lafontaine_64kb.mp3",
+    "size": 769747,
+    "duration": 96
+   },
+   {
+    "title": "L'Homme et son Image",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_11_lafontaine_64kb.mp3",
+    "size": 1000671,
+    "duration": 125
+   },
+   {
+    "title": "Le Dragon à plusieurs têtes et le Dragon à plusieurs queues",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_12_lafontaine_64kb.mp3",
+    "size": 837094,
+    "duration": 104
+   },
+   {
+    "title": "Les Voleurs et l'&Acirc;ne",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_13_lafontaine_64kb.mp3",
+    "size": 623052,
+    "duration": 77
+   },
+   {
+    "title": "Simonide préservé par les Dieux",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_14_lafontaine_64kb.mp3",
+    "size": 1950291,
+    "duration": 243
+   },
+   {
+    "title": "La Mort et le Malheureux",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_15_lafontaine_64kb.mp3",
+    "size": 818863,
+    "duration": 102
+   },
+   {
+    "title": "La Mort et le Bûcheron",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_16_lafontaine_64kb.mp3",
+    "size": 961179,
+    "duration": 120
+   },
+   {
+    "title": "L'Homme entre deux âges, et ses deux Maîtresses",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_17_lafontaine_64kb.mp3",
+    "size": 1030797,
+    "duration": 128
+   },
+   {
+    "title": "Le Renard et la Cigogne",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_18_lafontaine_64kb.mp3",
+    "size": 958042,
+    "duration": 119
+   },
+   {
+    "title": "L'Enfant et le Maître d'école",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_19_lafontaine_64kb.mp3",
+    "size": 1197127,
+    "duration": 149
+   },
+   {
+    "title": "Le Coq et la Perle",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_20_lafontaine_64kb.mp3",
+    "size": 491804,
+    "duration": 61
+   },
+   {
+    "title": "Les Frelons et les Mouches",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_21_lafontaine_64kb.mp3",
+    "size": 946771,
+    "duration": 118
+   },
+   {
+    "title": "Le Chêne et le Roseau",
+    "url": "https://archive.org/download/fables_lafontaine_01_librivox/fables_01_22_lafontaine_64kb.mp3",
+    "size": 908097,
+    "duration": 113
+   }
+  ]
+ },
+ {
+  "id": "fables_lafontaine_02_librivox",
+  "title": "Fables de La Fontaine, livre 02",
+  "author": "Jean de La Fontaine",
+  "summary": "Fables de La Fontaine, livre 2.",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/fables_lafontaine_02_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa",
+    "Christophe",
+    "Claire Dyard",
+    "Susan Denney",
+    "Diyan",
+    "AlainJ",
+    "Sebly"
+   ]
+  },
+  "duration": 2694,
+  "downloadSize": 21639249,
+  "chapters": [
+   {
+    "title": "Contre ceux qui ont le goût difficile",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_01_lafontaine_64kb.mp3",
+    "size": 1411740,
+    "duration": 176
+   },
+   {
+    "title": "Conseil tenu par les Rats",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_02_lafontaine_64kb.mp3",
+    "size": 969315,
+    "duration": 121
+   },
+   {
+    "title": "Le Loup plaidant contre le Renard par-devant le Singe",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_03_lafontaine_64kb.mp3",
+    "size": 764125,
+    "duration": 95
+   },
+   {
+    "title": "Les Deux Taureaux et une Grenouille",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_04_lafontaine_64kb.mp3",
+    "size": 957413,
+    "duration": 119
+   },
+   {
+    "title": "La Chauve-souris et les deux Belettes",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_05_lafontaine_64kb.mp3",
+    "size": 907469,
+    "duration": 113
+   },
+   {
+    "title": "L'Oiseau blessé d'une flèche",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_06_lafontaine_64kb.mp3",
+    "size": 708517,
+    "duration": 88
+   },
+   {
+    "title": "La Lice et sa Compagne",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_07_lafontaine_64kb.mp3",
+    "size": 612166,
+    "duration": 76
+   },
+   {
+    "title": "L'Aigle et l'Escarbot",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_08_lafontaine_64kb.mp3",
+    "size": 1380165,
+    "duration": 172
+   },
+   {
+    "title": "Le Lion et le Moucheron",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_09_lafontaine_64kb.mp3",
+    "size": 1144229,
+    "duration": 142
+   },
+   {
+    "title": "L'&Acirc;ne chargé d'éponges et l'&Acirc;ne chargé de sel",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_10_lafontaine_64kb.mp3",
+    "size": 1220334,
+    "duration": 152
+   },
+   {
+    "title": "Le Lion et le Rat",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_11_lafontaine_64kb.mp3",
+    "size": 929810,
+    "duration": 116
+   },
+   {
+    "title": "La Colombe et la Fourmi",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_12_lafontaine_64kb.mp3",
+    "size": 793561,
+    "duration": 99
+   },
+   {
+    "title": "L'Astrologue qui se laisse tomber dans un puits",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_13_lafontaine_64kb.mp3",
+    "size": 1222829,
+    "duration": 152
+   },
+   {
+    "title": "Le Lièvre et les Grenouilles",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_14_lafontaine_64kb.mp3",
+    "size": 1245383,
+    "duration": 155
+   },
+   {
+    "title": "Le Coq et le Renard",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_15_lafontaine_64kb.mp3",
+    "size": 1178080,
+    "duration": 147
+   },
+   {
+    "title": "Le Corbeau voulant imiter l'Aigle",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_16_lafontaine_64kb.mp3",
+    "size": 1213620,
+    "duration": 151
+   },
+   {
+    "title": "Le Paon se plaignant à Junon",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_17_lafontaine_64kb.mp3",
+    "size": 1214663,
+    "duration": 151
+   },
+   {
+    "title": "La Chatte métamorphosée en Femme",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_18_lafontaine_64kb.mp3",
+    "size": 922307,
+    "duration": 115
+   },
+   {
+    "title": "Le Lion et l'&Acirc;ne chassant",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_19_lafontaine_64kb.mp3",
+    "size": 861902,
+    "duration": 107
+   },
+   {
+    "title": "Testament expliqué par Ésope",
+    "url": "https://archive.org/download/fables_lafontaine_02_librivox/fables_02_20_lafontaine_64kb.mp3",
+    "size": 1981621,
+    "duration": 247
+   }
+  ]
+ },
+ {
+  "id": "fablesflorian_ezwa_1201_librivox",
+  "title": "Fables de Florian",
+  "author": "Jean-Pierre Claris de Florian",
+  "summary": "Fables de Florian.",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/fablesflorian_ezwa_1201_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 15538,
+  "downloadSize": 124844580,
+  "chapters": [
+   {
+    "title": "De la fable",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_0_florian_64kb.mp3",
+    "size": 13598550,
+    "duration": 1699
+   },
+   {
+    "title": "Fable et la vérité, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_01_florian_64kb.mp3",
+    "size": 765335,
+    "duration": 95
+   },
+   {
+    "title": "Boeuf, le cheval et l'âne, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_02_florian_64kb.mp3",
+    "size": 891983,
+    "duration": 111
+   },
+   {
+    "title": "Roi et les deux bergers, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_03_florian_64kb.mp3",
+    "size": 1669804,
+    "duration": 208
+   },
+   {
+    "title": "Deux voyageurs",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_04_florian_64kb.mp3",
+    "size": 600447,
+    "duration": 74
+   },
+   {
+    "title": "Serins et le chardonneret, Les",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_05_florian_64kb.mp3",
+    "size": 1086962,
+    "duration": 135
+   },
+   {
+    "title": "Chat et le miroir, L",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_06_florian_64kb.mp3",
+    "size": 855404,
+    "duration": 106
+   },
+   {
+    "title": "Carpe et les carpillons, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_07_florian_64kb.mp3",
+    "size": 928971,
+    "duration": 116
+   },
+   {
+    "title": "Calife, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_08_florian_64kb.mp3",
+    "size": 1272516,
+    "duration": 158
+   },
+   {
+    "title": "Mort, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_09_florian_64kb.mp3",
+    "size": 645993,
+    "duration": 80
+   },
+   {
+    "title": "Deux jardiniers, Les",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_10_florian_64kb.mp3",
+    "size": 1114538,
+    "duration": 139
+   },
+   {
+    "title": "Chien et le chat, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_11_florian_64kb.mp3",
+    "size": 383945,
+    "duration": 47
+   },
+   {
+    "title": "Vacher et le garde-chasse, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_12_florian_64kb.mp3",
+    "size": 960947,
+    "duration": 120
+   },
+   {
+    "title": "Coquette et l'abeille, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_13_florian_64kb.mp3",
+    "size": 726886,
+    "duration": 90
+   },
+   {
+    "title": "Élephant blanc, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_14_florian_64kb.mp3",
+    "size": 907436,
+    "duration": 113
+   },
+   {
+    "title": "Lierre et le thym, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_15_florian_64kb.mp3",
+    "size": 517693,
+    "duration": 64
+   },
+   {
+    "title": "Chat et la lunette, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_16_florian_64kb.mp3",
+    "size": 1310354,
+    "duration": 163
+   },
+   {
+    "title": "Jeune homme et le vieillard, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_17_florian_64kb.mp3",
+    "size": 455426,
+    "duration": 56
+   },
+   {
+    "title": "Taupe et les lapins, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_18_florian_64kb.mp3",
+    "size": 1176817,
+    "duration": 147
+   },
+   {
+    "title": "Rossignol et le prince, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_19_florian_64kb.mp3",
+    "size": 586034,
+    "duration": 73
+   },
+   {
+    "title": "Aveugle et le paralytique, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_20_florian_64kb.mp3",
+    "size": 1119143,
+    "duration": 139
+   },
+   {
+    "title": "Pandore",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_21_florian_64kb.mp3",
+    "size": 450389,
+    "duration": 56
+   },
+   {
+    "title": "Enfant et le dattier, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_1_22_florian_64kb.mp3",
+    "size": 1331462,
+    "duration": 166
+   },
+   {
+    "title": "Mère, l'enfant, et les sarigues, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_01_florian_64kb.mp3",
+    "size": 1267735,
+    "duration": 158
+   },
+   {
+    "title": "Vieux arbre et le jardinier, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_02_florian_64kb.mp3",
+    "size": 1068573,
+    "duration": 133
+   },
+   {
+    "title": "Brebis et le chien, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_03_florian_64kb.mp3",
+    "size": 635141,
+    "duration": 79
+   },
+   {
+    "title": "Bon homme et le trésor, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_04_florian_64kb.mp3",
+    "size": 2085881,
+    "duration": 260
+   },
+   {
+    "title": "Troupeau de Colas, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_05_florian_64kb.mp3",
+    "size": 926666,
+    "duration": 115
+   },
+   {
+    "title": "Bouvreuil et le corbeau, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_06_florian_64kb.mp3",
+    "size": 661895,
+    "duration": 82
+   },
+   {
+    "title": "inge qui montre la lanterne magique, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_07_florian_64kb.mp3",
+    "size": 1466270,
+    "duration": 183
+   },
+   {
+    "title": "Enfant et le miroir, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_08_florian_64kb.mp3",
+    "size": 767843,
+    "duration": 95
+   },
+   {
+    "title": "Deux chats, Les",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_09_florian_64kb.mp3",
+    "size": 818618,
+    "duration": 102
+   },
+   {
+    "title": "Cheval et le poulain, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_10_florian_64kb.mp3",
+    "size": 1413801,
+    "duration": 176
+   },
+   {
+    "title": "Grillon, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_11_florian_64kb.mp3",
+    "size": 838258,
+    "duration": 104
+   },
+   {
+    "title": "Château de cartes, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_12_florian_64kb.mp3",
+    "size": 1120599,
+    "duration": 139
+   },
+   {
+    "title": "Phénix, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_13_florian_64kb.mp3",
+    "size": 830107,
+    "duration": 103
+   },
+   {
+    "title": "Pie et la colombe, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_14_florian_64kb.mp3",
+    "size": 959476,
+    "duration": 119
+   },
+   {
+    "title": "Éducation du lion, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_15_florian_64kb.mp3",
+    "size": 2653463,
+    "duration": 331
+   },
+   {
+    "title": "Danseur de corde et le balancier, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_16_florian_64kb.mp3",
+    "size": 879034,
+    "duration": 109
+   },
+   {
+    "title": "Jeune poule et le vieux renard, La",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_17_florian_64kb.mp3",
+    "size": 923753,
+    "duration": 115
+   },
+   {
+    "title": "Deux persans, Les",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_18_florian_64kb.mp3",
+    "size": 1028853,
+    "duration": 128
+   },
+   {
+    "title": "Myson",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_19_florian_64kb.mp3",
+    "size": 377035,
+    "duration": 47
+   },
+   {
+    "title": "Chat et le moineau, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_20_florian_64kb.mp3",
+    "size": 1019872,
+    "duration": 127
+   },
+   {
+    "title": "Roi de Perse, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_21_florian_64kb.mp3",
+    "size": 376209,
+    "duration": 46
+   },
+   {
+    "title": "Linot, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_2_22_florian_64kb.mp3",
+    "size": 1174922,
+    "duration": 146
+   },
+   {
+    "title": "Singes et le léopard, Les",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_01_florian_64kb.mp3",
+    "size": 989573,
+    "duration": 123
+   },
+   {
+    "title": "Inondation, L'",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_02_florian_64kb.mp3",
+    "size": 1615455,
+    "duration": 201
+   },
+   {
+    "title": "Sanglier et les rossignols, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_03_florian_64kb.mp3",
+    "size": 895746,
+    "duration": 111
+   },
+   {
+    "title": "Rhinocéros et le dromadaire, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_04_florian_64kb.mp3",
+    "size": 739848,
+    "duration": 92
+   },
+   {
+    "title": "Rossignol et le paon, Le",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_05_florian_64kb.mp3",
+    "size": 654996,
+    "duration": 81
+   },
+   {
+    "title": "Hercule au ciel",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_06_florian_64kb.mp3",
+    "size": 527510,
+    "duration": 65
+   },
+   {
+    "title": "3-07 - Le Lièvre, ses Amis et les deux Chevreuils",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_07_florian_64kb.mp3",
+    "size": 2446597,
+    "duration": 305
+   },
+   {
+    "title": "3-08 - Les Deux Bacheliers",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_08_florian_64kb.mp3",
+    "size": 1073369,
+    "duration": 134
+   },
+   {
+    "title": "3-09 - Le Roi Alphonse",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_09_florian_64kb.mp3",
+    "size": 825724,
+    "duration": 103
+   },
+   {
+    "title": "3-10 - Le Renard déguisé",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_10_florian_64kb.mp3",
+    "size": 1031780,
+    "duration": 128
+   },
+   {
+    "title": "3-11 - Le Dervis, la Corneille et le Faucon",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_11_florian_64kb.mp3",
+    "size": 1449549,
+    "duration": 181
+   },
+   {
+    "title": "3-12 - Les Enfants et les Perdreaux",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_12_florian_64kb.mp3",
+    "size": 871086,
+    "duration": 108
+   },
+   {
+    "title": "3-13 - L'Hermine, le Castor et le Sanglier",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_13_florian_64kb.mp3",
+    "size": 1099089,
+    "duration": 137
+   },
+   {
+    "title": "3-14 - La Balance de Minos",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_14_florian_64kb.mp3",
+    "size": 707654,
+    "duration": 88
+   },
+   {
+    "title": "3-15 - Le Renard qui prêche",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_15_florian_64kb.mp3",
+    "size": 1121435,
+    "duration": 140
+   },
+   {
+    "title": "3-16 - Le Paon, les deux Oisons et le Plongeon",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_16_florian_64kb.mp3",
+    "size": 529415,
+    "duration": 66
+   },
+   {
+    "title": "3-17 - Le Hibou, le Chat, l'Oison et le Rat",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_17_florian_64kb.mp3",
+    "size": 1088850,
+    "duration": 136
+   },
+   {
+    "title": "3-18 - Le Parricide",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_18_florian_64kb.mp3",
+    "size": 719350,
+    "duration": 89
+   },
+   {
+    "title": "3-19 - L'Amour et sa Mère",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_19_florian_64kb.mp3",
+    "size": 503898,
+    "duration": 62
+   },
+   {
+    "title": "3-20 - Le Perroquet confiant",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_20_florian_64kb.mp3",
+    "size": 938161,
+    "duration": 117
+   },
+   {
+    "title": "3-21 - L'Aigle et la Colombe",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_21_florian_64kb.mp3",
+    "size": 1268140,
+    "duration": 158
+   },
+   {
+    "title": "3-22 - Le Lion et le Léopard",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_3_22_florian_64kb.mp3",
+    "size": 938579,
+    "duration": 117
+   },
+   {
+    "title": "4-01 - Le Savant et le Fermier",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_01_florian_64kb.mp3",
+    "size": 1246199,
+    "duration": 155
+   },
+   {
+    "title": "4-02 - L'Écureuil, le Chien et le Renard",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_02_florian_64kb.mp3",
+    "size": 1306395,
+    "duration": 163
+   },
+   {
+    "title": "4-03 - Le Perroquet",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_03_florian_64kb.mp3",
+    "size": 706812,
+    "duration": 88
+   },
+   {
+    "title": "4-04 - L'Habit d'Arlequin",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_04_florian_64kb.mp3",
+    "size": 1035960,
+    "duration": 129
+   },
+   {
+    "title": "4-05 - Le Hibou et le Pigeon",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_05_florian_64kb.mp3",
+    "size": 1214432,
+    "duration": 151
+   },
+   {
+    "title": "4-06 - La Vipère et la Sangsue",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_06_florian_64kb.mp3",
+    "size": 618424,
+    "duration": 77
+   },
+   {
+    "title": "4-07 - Le Pacha et le Dervis",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_07_florian_64kb.mp3",
+    "size": 1229687,
+    "duration": 153
+   },
+   {
+    "title": "4-08 - Le Laboureur de Castille",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_08_florian_64kb.mp3",
+    "size": 1645769,
+    "duration": 205
+   },
+   {
+    "title": "4-09 - La Fauvette et le Rossignol",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_09_florian_64kb.mp3",
+    "size": 1053524,
+    "duration": 131
+   },
+   {
+    "title": "4-10 - L'Avare et son Fils",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_10_florian_64kb.mp3",
+    "size": 749241,
+    "duration": 93
+   },
+   {
+    "title": "4-11 - Le Courtisan et le Dieu Protée",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_11_florian_64kb.mp3",
+    "size": 1092397,
+    "duration": 136
+   },
+   {
+    "title": "4-12 - La Guenon, le Singe et la Noix",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_12_florian_64kb.mp3",
+    "size": 521883,
+    "duration": 65
+   },
+   {
+    "title": "4-13 - Le Lapin et la Sarcelle",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_13_florian_64kb.mp3",
+    "size": 2548769,
+    "duration": 318
+   },
+   {
+    "title": "4-14 - Pan et la Fortune",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_14_florian_64kb.mp3",
+    "size": 886957,
+    "duration": 110
+   },
+   {
+    "title": "4-15 - Le Philosophe et le Chat-huant",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_15_florian_64kb.mp3",
+    "size": 784570,
+    "duration": 97
+   },
+   {
+    "title": "4-16 - Les Deux Chauves",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_16_florian_64kb.mp3",
+    "size": 363462,
+    "duration": 45
+   },
+   {
+    "title": "4-17 - Le Chat et les Rats",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_17_florian_64kb.mp3",
+    "size": 939413,
+    "duration": 117
+   },
+   {
+    "title": "4-18 - Le Miroir de la Vérité",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_18_florian_64kb.mp3",
+    "size": 736288,
+    "duration": 91
+   },
+   {
+    "title": "4-19 - Les Deux Paysans et le Nuage",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_19_florian_64kb.mp3",
+    "size": 1055823,
+    "duration": 131
+   },
+   {
+    "title": "4-20 - Don Quichotte",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_20_florian_64kb.mp3",
+    "size": 1410029,
+    "duration": 176
+   },
+   {
+    "title": "4-21 - Le Voyage",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_21_florian_64kb.mp3",
+    "size": 580167,
+    "duration": 72
+   },
+   {
+    "title": "4-22 - Le Coq fanfaron",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_4_22_florian_64kb.mp3",
+    "size": 1026135,
+    "duration": 128
+   },
+   {
+    "title": "5-01 Le Berger et le Rossignol",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_01_florian_64kb.mp3",
+    "size": 1293010,
+    "duration": 161
+   },
+   {
+    "title": "5-02 - Les Deux Lions",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_02_florian_64kb.mp3",
+    "size": 1084440,
+    "duration": 135
+   },
+   {
+    "title": "5-03 - Le Procès des deux Renards",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_03_florian_64kb.mp3",
+    "size": 1110574,
+    "duration": 138
+   },
+   {
+    "title": "5-04 - La Colombe et son Nourrisson",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_04_florian_64kb.mp3",
+    "size": 1563017,
+    "duration": 195
+   },
+   {
+    "title": "5-05 - L'Âne et la Flûte",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_05_florian_64kb.mp3",
+    "size": 924991,
+    "duration": 115
+   },
+   {
+    "title": "5-06 - Le Paysan et la Rivière",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_06_florian_64kb.mp3",
+    "size": 925624,
+    "duration": 115
+   },
+   {
+    "title": "5-07 - Jupiter et Minos",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_07_florian_64kb.mp3",
+    "size": 418006,
+    "duration": 52
+   },
+   {
+    "title": "5-08 - Le Petit Chien",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_08_florian_64kb.mp3",
+    "size": 1113279,
+    "duration": 139
+   },
+   {
+    "title": "5-09 - Le Léopard et l'Écureuil",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_09_florian_64kb.mp3",
+    "size": 959271,
+    "duration": 119
+   },
+   {
+    "title": "5-10 - Le Prêtre de Jupiter",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_10_florian_64kb.mp3",
+    "size": 1271064,
+    "duration": 158
+   },
+   {
+    "title": "5-11 - Le Crocodile et l'Esturgeon",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_11_florian_64kb.mp3",
+    "size": 993756,
+    "duration": 124
+   },
+   {
+    "title": "5-12 - La Chenille",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_12_florian_64kb.mp3",
+    "size": 476515,
+    "duration": 59
+   },
+   {
+    "title": "5-13 - La Tourterelle et la Fauvette",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_13_florian_64kb.mp3",
+    "size": 1126042,
+    "duration": 140
+   },
+   {
+    "title": "5-14 - Le Charlatan",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_14_florian_64kb.mp3",
+    "size": 584558,
+    "duration": 72
+   },
+   {
+    "title": "5-15 - La Sauterelle",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_15_florian_64kb.mp3",
+    "size": 1828406,
+    "duration": 228
+   },
+   {
+    "title": "5-16 - La Guêpe et l'Abeille",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_16_florian_64kb.mp3",
+    "size": 577463,
+    "duration": 72
+   },
+   {
+    "title": "5-17 - Le Hérisson et les Lapins",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_17_florian_64kb.mp3",
+    "size": 1481931,
+    "duration": 185
+   },
+   {
+    "title": "5-18 - Le Milan et le Pigeon",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_18_florian_64kb.mp3",
+    "size": 436610,
+    "duration": 54
+   },
+   {
+    "title": "5-19 - Le Chien coupable",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_19_florian_64kb.mp3",
+    "size": 1807094,
+    "duration": 225
+   },
+   {
+    "title": "5-20 - L'Auteur et les Souris",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_20_florian_64kb.mp3",
+    "size": 642665,
+    "duration": 80
+   },
+   {
+    "title": "5-21 - L'Aigle et le Hibou",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_21_florian_64kb.mp3",
+    "size": 1636987,
+    "duration": 204
+   },
+   {
+    "title": "5-22 - Le Poisson volant",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_5_22_florian_64kb.mp3",
+    "size": 483835,
+    "duration": 60
+   },
+   {
+    "title": "6 - Épilogue",
+    "url": "https://archive.org/download/fablesflorian_ezwa_1201_librivox/fables_6_florian_64kb.mp3",
+    "size": 666263,
+    "duration": 83
+   }
+  ]
+ },
+ {
+  "id": "arbre_de_noel_2002_librivox",
+  "title": "L' arbre de Noël: contes et légendes",
+  "author": "Xavier Marmier",
+  "summary": "Contes et légendes de Noël venus de toute l’Europe.",
+  "age": "6+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/arbre_de_noel_2002_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": []
+  },
+  "duration": 20755,
+  "downloadSize": 166437056,
+  "chapters": [
+   {
+    "title": "L'arbre de Noël",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_00_marmier_64kb.mp3",
+    "size": 7670532,
+    "duration": 957
+   },
+   {
+    "title": "L'ambitieux sapin",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_01_marmier_64kb.mp3",
+    "size": 1484409,
+    "duration": 185
+   },
+   {
+    "title": "Marguerite et Jean",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_02_marmier_64kb.mp3",
+    "size": 5322392,
+    "duration": 664
+   },
+   {
+    "title": "Le chardonneret et l'ouvrier (histoire canadienne)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_03_marmier_64kb.mp3",
+    "size": 1266886,
+    "duration": 158
+   },
+   {
+    "title": "Jacques et ses camarades (conte irlandais)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_04_marmier_64kb.mp3",
+    "size": 6207494,
+    "duration": 775
+   },
+   {
+    "title": "Les deux avares (conte hébraïque)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_05_marmier_64kb.mp3",
+    "size": 1263523,
+    "duration": 157
+   },
+   {
+    "title": "L'histoire du Petit Chaperon Rouge (comme on le raconte en Allemagne)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_06_marmier_64kb.mp3",
+    "size": 3721315,
+    "duration": 464
+   },
+   {
+    "title": "Le péril de la fortune (légende alsacienne)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_07_marmier_64kb.mp3",
+    "size": 1936075,
+    "duration": 241
+   },
+   {
+    "title": "Les trois dons de l'ermite (conte allemand)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_08_marmier_64kb.mp3",
+    "size": 5351705,
+    "duration": 668
+   },
+   {
+    "title": "Chant d'une mère près du berceau de son enfant (poésie finlandaise)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_09_marmier_64kb.mp3",
+    "size": 1187834,
+    "duration": 148
+   },
+   {
+    "title": "Le succès par la persévérance (conte arabe)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_10_marmier_64kb.mp3",
+    "size": 1541966,
+    "duration": 192
+   },
+   {
+    "title": "La justice de Charlemagne (légende suisse)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_11_marmier_64kb.mp3",
+    "size": 1374612,
+    "duration": 171
+   },
+   {
+    "title": "La garnison de village (anecdote historique)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_12_marmier_64kb.mp3",
+    "size": 2917379,
+    "duration": 364
+   },
+   {
+    "title": "La querelle difficile",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_13_marmier_64kb.mp3",
+    "size": 1271251,
+    "duration": 158
+   },
+   {
+    "title": "L'histoire de Cendrillon (comme on le raconte en Allemagne)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_14_marmier_64kb.mp3",
+    "size": 3301674,
+    "duration": 412
+   },
+   {
+    "title": "Le joueur de violon",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_15_marmier_64kb.mp3",
+    "size": 1531061,
+    "duration": 191
+   },
+   {
+    "title": "La création de l'homme (légende des Peaux-Rouges de l'Amérique du nord)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_16_marmier_64kb.mp3",
+    "size": 1427777,
+    "duration": 178
+   },
+   {
+    "title": "La chanson du gazon (poésie américaine)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_17_marmier_64kb.mp3",
+    "size": 873811,
+    "duration": 108
+   },
+   {
+    "title": "Le roi des métaux",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_18_marmier_64kb.mp3",
+    "size": 3067759,
+    "duration": 382
+   },
+   {
+    "title": "Le pieux rabbin (légende hébraïque)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_19_marmier_64kb.mp3",
+    "size": 2260520,
+    "duration": 282
+   },
+   {
+    "title": "L'église de Falster",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_20_marmier_64kb.mp3",
+    "size": 980896,
+    "duration": 122
+   },
+   {
+    "title": "Souvenir d'enfance (poésie danoise, par Baggesen)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_21_marmier_64kb.mp3",
+    "size": 1168778,
+    "duration": 145
+   },
+   {
+    "title": "La cathédrale du roi",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_22_marmier_64kb.mp3",
+    "size": 1333171,
+    "duration": 166
+   },
+   {
+    "title": "La légende de la Blumisalpe (en Suisse)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_23_marmier_64kb.mp3",
+    "size": 2093590,
+    "duration": 261
+   },
+   {
+    "title": "Blanche comme neige",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_24_marmier_64kb.mp3",
+    "size": 7360101,
+    "duration": 918
+   },
+   {
+    "title": "Le moine et l'oiseau",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_25_marmier_64kb.mp3",
+    "size": 1697158,
+    "duration": 211
+   },
+   {
+    "title": "Christophe le malin (conte irlandais)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_26_marmier_64kb.mp3",
+    "size": 2067020,
+    "duration": 257
+   },
+   {
+    "title": "La souris reconnaissante",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_27_marmier_64kb.mp3",
+    "size": 842417,
+    "duration": 105
+   },
+   {
+    "title": "L'anachorète (parabole de saint Jérôme)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_28_marmier_64kb.mp3",
+    "size": 1542589,
+    "duration": 192
+   },
+   {
+    "title": "Les trois chiens (conte allemand)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_29_marmier_64kb.mp3",
+    "size": 4955492,
+    "duration": 618
+   },
+   {
+    "title": "Le chateau et la chaumière (poésie suédoise)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_30_marmier_64kb.mp3",
+    "size": 1028199,
+    "duration": 128
+   },
+   {
+    "title": "La vouivre (légende francomtoise): Chapitre 1: Un heureux hasard",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_31_marmier_64kb.mp3",
+    "size": 4360591,
+    "duration": 544
+   },
+   {
+    "title": "La vouivre (légende francomtoise): Chapitre 2: L'influence d'un trésor",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_32_marmier_64kb.mp3",
+    "size": 5770948,
+    "duration": 720
+   },
+   {
+    "title": "La vouivre (légende francomtoise): Chapitre 3: Aventures de Paul",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_33_marmier_64kb.mp3",
+    "size": 5158852,
+    "duration": 644
+   },
+   {
+    "title": "La vouivre (légende francomtoise): Chapitre 4: La conversion de l'enfant prodigue",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_34_marmier_64kb.mp3",
+    "size": 3829479,
+    "duration": 478
+   },
+   {
+    "title": "Le vase de larmes",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_35_marmier_64kb.mp3",
+    "size": 889896,
+    "duration": 110
+   },
+   {
+    "title": "Tom Pouce (conte populaire anglais)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_36_marmier_64kb.mp3",
+    "size": 4967418,
+    "duration": 620
+   },
+   {
+    "title": "Les enfants dans les bois (poésie allemande)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_37_marmier_64kb.mp3",
+    "size": 1535899,
+    "duration": 191
+   },
+   {
+    "title": "Le rouge-gorge",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_38_marmier_64kb.mp3",
+    "size": 848265,
+    "duration": 105
+   },
+   {
+    "title": "La fine Alice (conte anglais)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_39_marmier_64kb.mp3",
+    "size": 3360425,
+    "duration": 419
+   },
+   {
+    "title": "Les pêches",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_40_marmier_64kb.mp3",
+    "size": 1109955,
+    "duration": 138
+   },
+   {
+    "title": "Jacques et la tige de haricots (conte populaire anglais)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_41_marmier_64kb.mp3",
+    "size": 8588285,
+    "duration": 1072
+   },
+   {
+    "title": "Les deux chemins (parabole allemande)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_42_marmier_64kb.mp3",
+    "size": 1794029,
+    "duration": 223
+   },
+   {
+    "title": "Le chateau de Kynast (en Bohème)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_43_marmier_64kb.mp3",
+    "size": 2311348,
+    "duration": 288
+   },
+   {
+    "title": "Le frère et la soeur",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_44_marmier_64kb.mp3",
+    "size": 5832190,
+    "duration": 728
+   },
+   {
+    "title": "Les infortunes de Jean le tailleur (conte allemand)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_45_marmier_64kb.mp3",
+    "size": 10909017,
+    "duration": 1362
+   },
+   {
+    "title": "La légende de La Sarraz",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_46_marmier_64kb.mp3",
+    "size": 11562915,
+    "duration": 1443
+   },
+   {
+    "title": "Florella (conte américain)",
+    "url": "https://archive.org/download/arbre_de_noel_2002_librivox/arbredenoel_47_marmier_64kb.mp3",
+    "size": 13558158,
+    "duration": 1692
+   }
+  ]
+ },
+ {
+  "id": "alice_au_pays_des_merveilles_1811_librivox",
+  "title": "Aventures d'Alice au Pays des Merveilles",
+  "author": "Lewis Carroll",
+  "summary": "Alice au pays des merveilles, traduction française.",
+  "age": "7+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/alice_au_pays_des_merveilles_1811_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Linda Olsen Fitak",
+    "Cocotte",
+    "Christiane Jehanne",
+    "Mayah",
+    "Pauline Latournerie"
+   ]
+  },
+  "duration": 12120,
+  "downloadSize": 97122067,
+  "chapters": [
+   {
+    "title": "Introduction à l'Edition 1869, avec reconnaissance de l'Auteur envers le Traducteur",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_00_carroll_64kb.mp3",
+    "size": 2106409,
+    "duration": 262
+   },
+   {
+    "title": "Au Fond du Terrier",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_01_carroll_64kb.mp3",
+    "size": 8885519,
+    "duration": 1109
+   },
+   {
+    "title": "La Mare aux Larmes",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_02_carroll_64kb.mp3",
+    "size": 8365894,
+    "duration": 1044
+   },
+   {
+    "title": "La Course Cocasse",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_03_carroll_64kb.mp3",
+    "size": 7733933,
+    "duration": 965
+   },
+   {
+    "title": "L'Habitation du Lapin Blanc",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_04_carroll_64kb.mp3",
+    "size": 10149444,
+    "duration": 1267
+   },
+   {
+    "title": "Conseils d'une Chenille",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_05_carroll_64kb.mp3",
+    "size": 8983842,
+    "duration": 1121
+   },
+   {
+    "title": "Porc et Poivre",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_06_carroll_64kb.mp3",
+    "size": 8277613,
+    "duration": 1033
+   },
+   {
+    "title": "Un Thé de Fous",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_07_carroll_64kb.mp3",
+    "size": 6877514,
+    "duration": 858
+   },
+   {
+    "title": "Le Croquet de la Reine",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_08_carroll_64kb.mp3",
+    "size": 8468400,
+    "duration": 1057
+   },
+   {
+    "title": "Histoire de la Fausse-Tortue",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_09_carroll_64kb.mp3",
+    "size": 7809463,
+    "duration": 975
+   },
+   {
+    "title": "Le Quadrille de Homards",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_10_carroll_64kb.mp3",
+    "size": 5920066,
+    "duration": 739
+   },
+   {
+    "title": "Qui a Volé les Tartes?",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_11_carroll_64kb.mp3",
+    "size": 6344929,
+    "duration": 792
+   },
+   {
+    "title": "Déposition d'Alice",
+    "url": "https://archive.org/download/alice_au_pays_des_merveilles_1811_librivox/aliceaupays_12_carroll_64kb.mp3",
+    "size": 7199041,
+    "duration": 898
+   }
+  ]
+ },
+ {
+  "id": "heidi_cs_201101_librivox",
+  "title": "Heidi, une histoire pour les enfants et pour ceux qui les aiment",
+  "author": "Johanna Spyri",
+  "summary": "Heidi, dans les montagnes suisses.",
+  "age": "7+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/heidi_cs_201101_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Caroline Sophie"
+   ]
+  },
+  "duration": 21270,
+  "downloadSize": 170216960,
+  "chapters": [
+   {
+    "title": "01 - En route pour l'Alpe",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_01_spyri_64kb.mp3",
+    "size": 12426240,
+    "duration": 1553
+   },
+   {
+    "title": "02 - Chez le grand-père",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_02_spyri_64kb.mp3",
+    "size": 7706112,
+    "duration": 963
+   },
+   {
+    "title": "03 - Sur l'alpage",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_03_spyri_64kb.mp3",
+    "size": 13418496,
+    "duration": 1677
+   },
+   {
+    "title": "04 - Chez la grand-mère",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_04_spyri_64kb.mp3",
+    "size": 14329856,
+    "duration": 1791
+   },
+   {
+    "title": "05 - Deux visites, dont l'une a des conséquences",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_05_spyri_64kb.mp3",
+    "size": 11962368,
+    "duration": 1495
+   },
+   {
+    "title": "06 - Nouveau chapitre et choses nouvelles",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_06_spyri_64kb.mp3",
+    "size": 8842240,
+    "duration": 1105
+   },
+   {
+    "title": "07 - Melle Rottenmeier passe une journée agitée",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_07_spyri_64kb.mp3",
+    "size": 16047616,
+    "duration": 2005
+   },
+   {
+    "title": "08 - Il y a de l'agitation dans la maison Sesemann",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_08_spyri_64kb.mp3",
+    "size": 12595200,
+    "duration": 1574
+   },
+   {
+    "title": "09 - Le maître de la maison apprend toutes sortes de choses surprenantes",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_09_spyri_64kb.mp3",
+    "size": 7011328,
+    "duration": 876
+   },
+   {
+    "title": "10 - Une grand-maman",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_10_spyri_64kb.mp3",
+    "size": 10614784,
+    "duration": 1326
+   },
+   {
+    "title": "11 - Heidi gagne d'un côté et perd de l'autre",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_11_spyri_64kb.mp3",
+    "size": 5873152,
+    "duration": 733
+   },
+   {
+    "title": "12 - Il y a des revenants dans la maison Sesemann",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_12_spyri_64kb.mp3",
+    "size": 13587456,
+    "duration": 1698
+   },
+   {
+    "title": "13 - Le Samedi soir à l'alpe",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_13_spyri_64kb.mp3",
+    "size": 19278848,
+    "duration": 2409
+   },
+   {
+    "title": "14 - Le Dimanche, quand les cloches sonnent",
+    "url": "https://archive.org/download/heidi_cs_201101_librivox/heidi_14_spyri_64kb.mp3",
+    "size": 16523264,
+    "duration": 2065
+   }
+  ]
+ },
+ {
+  "id": "tartarin_de_tarascon_ezwa_librivox",
+  "title": "Tartarin de Tarascon",
+  "author": "Alphonse Daudet",
+  "summary": "Les aventures comiques de Tartarin, de Daudet.",
+  "age": "9+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/tartarin_de_tarascon_ezwa_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Ezwa"
+   ]
+  },
+  "duration": 10897,
+  "downloadSize": 87311798,
+  "chapters": [
+   {
+    "title": "À TARASCON  I  : 01 - Le jardin du baobab",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_01_daudet_64kb.mp3",
+    "size": 2274242,
+    "duration": 284
+   },
+   {
+    "title": "I : 02 - Coup d'oeil général ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_02_daudet_64kb.mp3",
+    "size": 2608610,
+    "duration": 326
+   },
+   {
+    "title": "I : 03 - Nan! nan! nan! ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_03_daudet_64kb.mp3",
+    "size": 2258569,
+    "duration": 282
+   },
+   {
+    "title": "I : 04 - Ils!!!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_04_daudet_64kb.mp3",
+    "size": 2360969,
+    "duration": 295
+   },
+   {
+    "title": "I : 05 - Quand Tartarin de Tarascon allait au cercle",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_05_daudet_64kb.mp3",
+    "size": 2316247,
+    "duration": 289
+   },
+   {
+    "title": "I : 06 - Les deux Tartarins",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_06_daudet_64kb.mp3",
+    "size": 1657335,
+    "duration": 207
+   },
+   {
+    "title": "I : 07 - Les Européens à Shang-haï. ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_07_daudet_64kb.mp3",
+    "size": 1989612,
+    "duration": 248
+   },
+   {
+    "title": "I : 08 - La ménagerie Mitaine. ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_08_daudet_64kb.mp3",
+    "size": 3117057,
+    "duration": 389
+   },
+   {
+    "title": "I : 09 - Singuliers effets du mirage",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_09_daudet_64kb.mp3",
+    "size": 2446651,
+    "duration": 305
+   },
+   {
+    "title": "I : 10 - Avant le départ",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_10_daudet_64kb.mp3",
+    "size": 1421188,
+    "duration": 177
+   },
+   {
+    "title": "I : 11 - Des coups d'épée, messieurs, ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_11_daudet_64kb.mp3",
+    "size": 2205906,
+    "duration": 275
+   },
+   {
+    "title": "I : 12 - De ce qui fut dit ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_12_daudet_64kb.mp3",
+    "size": 1607598,
+    "duration": 200
+   },
+   {
+    "title": "I : 13 - Le départ",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_13_daudet_64kb.mp3",
+    "size": 3017165,
+    "duration": 377
+   },
+   {
+    "title": "I : 14 - Le port de Marseille. Embarque! embarque!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_14_daudet_64kb.mp3",
+    "size": 2762628,
+    "duration": 345
+   },
+   {
+    "title": "CHEZ LES TEURS II : 01 - La traversée. ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_15_daudet_64kb.mp3",
+    "size": 2190233,
+    "duration": 273
+   },
+   {
+    "title": "II : 02 - Aux armes! aux armes!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_16_daudet_64kb.mp3",
+    "size": 2165573,
+    "duration": 270
+   },
+   {
+    "title": "II : 03 - Invocation à Cervantes. ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_17_daudet_64kb.mp3",
+    "size": 2067144,
+    "duration": 258
+   },
+   {
+    "title": "II : 04 - Le premier affût",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_18_daudet_64kb.mp3",
+    "size": 2852071,
+    "duration": 356
+   },
+   {
+    "title": "II : 05 - Pan! Pan!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_19_daudet_64kb.mp3",
+    "size": 2417602,
+    "duration": 302
+   },
+   {
+    "title": "II : 06 - Arrivée de la femelle. ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_20_daudet_64kb.mp3",
+    "size": 1957847,
+    "duration": 244
+   },
+   {
+    "title": "II : 07 - Histoire d'un omnibus, ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_21_daudet_64kb.mp3",
+    "size": 2151153,
+    "duration": 268
+   },
+   {
+    "title": "II : 08 - Lions de l'Atlas, dormez!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_22_daudet_64kb.mp3",
+    "size": 1913962,
+    "duration": 239
+   },
+   {
+    "title": "II : 09 - Le prince Grégory du Monténégro",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_23_daudet_64kb.mp3",
+    "size": 3121028,
+    "duration": 390
+   },
+   {
+    "title": "II : 10 - Dis-moi le nom de ton père, ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_24_daudet_64kb.mp3",
+    "size": 2528989,
+    "duration": 316
+   },
+   {
+    "title": "II : 11 - Sidi Tart'ri ben Tart'ri",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_25_daudet_64kb.mp3",
+    "size": 2471101,
+    "duration": 308
+   },
+   {
+    "title": "II : 12 - On nous écrit de Tarascon",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_26_daudet_64kb.mp3",
+    "size": 2582905,
+    "duration": 322
+   },
+   {
+    "title": "CHEZ LES LIONS III : 01 - Les diligences déportées",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_27_daudet_64kb.mp3",
+    "size": 3488205,
+    "duration": 436
+   },
+   {
+    "title": "III : 02 - Où l'on voit passer un petit monsieur",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_28_daudet_64kb.mp3",
+    "size": 2375180,
+    "duration": 296
+   },
+   {
+    "title": "III : 03 - Un couvent de lions",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_29_daudet_64kb.mp3",
+    "size": 2631598,
+    "duration": 328
+   },
+   {
+    "title": "III : 04 - La caravane en marche",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_30_daudet_64kb.mp3",
+    "size": 3556959,
+    "duration": 444
+   },
+   {
+    "title": "III : 05 - L'affût du soir dans un bois ...",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_31_daudet_64kb.mp3",
+    "size": 4074811,
+    "duration": 509
+   },
+   {
+    "title": "III : 06 - Enfin!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_32_daudet_64kb.mp3",
+    "size": 3957364,
+    "duration": 494
+   },
+   {
+    "title": "III : 07 - Catastrophes sur catastrophes",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_33_daudet_64kb.mp3",
+    "size": 3242236,
+    "duration": 405
+   },
+   {
+    "title": "III : 08 - Tarascon! Tarascon!",
+    "url": "https://archive.org/download/tartarin_de_tarascon_ezwa_librivox/tartarindetarascon_34_daudet_64kb.mp3",
+    "size": 3522060,
+    "duration": 440
+   }
+  ]
+ },
+ {
+  "id": "lettres_de_mon_moulin_naf_0901_librivox",
+  "title": "Lettres de mon moulin",
+  "author": "Alphonse Daudet",
+  "summary": "La chèvre de M. Seguin, Le secret de maître Cornille…",
+  "age": "9+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/lettres_de_mon_moulin_naf_0901_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Naf"
+   ]
+  },
+  "duration": 15762,
+  "downloadSize": 126217357,
+  "chapters": [
+   {
+    "title": "Avant-propos",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_00_daudet_64kb.mp3",
+    "size": 1060280,
+    "duration": 132
+   },
+   {
+    "title": "Installation",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_01_daudet_64kb.mp3",
+    "size": 2749044,
+    "duration": 343
+   },
+   {
+    "title": "La diligence de Beaucaire",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_02_daudet_64kb.mp3",
+    "size": 3550272,
+    "duration": 443
+   },
+   {
+    "title": "Le secret de maître Cornille",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_03_daudet_64kb.mp3",
+    "size": 5125275,
+    "duration": 640
+   },
+   {
+    "title": "La chèvre de monsieur Seguin",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_04_daudet_64kb.mp3",
+    "size": 5873213,
+    "duration": 734
+   },
+   {
+    "title": "Les étoiles",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_05_daudet_64kb.mp3",
+    "size": 5709031,
+    "duration": 713
+   },
+   {
+    "title": "L'Arlésienne",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_06_daudet_64kb.mp3",
+    "size": 3701991,
+    "duration": 462
+   },
+   {
+    "title": "La mule du pape",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_07_daudet_64kb.mp3",
+    "size": 9560734,
+    "duration": 1195
+   },
+   {
+    "title": "Le phare des sanguinaires",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_08_daudet_64kb.mp3",
+    "size": 5054716,
+    "duration": 631
+   },
+   {
+    "title": "L'agonie de la Sémillante",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_09_daudet_64kb.mp3",
+    "size": 5139144,
+    "duration": 642
+   },
+   {
+    "title": "Les douaniers",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_10_daudet_64kb.mp3",
+    "size": 3472113,
+    "duration": 433
+   },
+   {
+    "title": "Le curé de Cucugnan",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_11_daudet_64kb.mp3",
+    "size": 4389534,
+    "duration": 548
+   },
+   {
+    "title": "Les vieux",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_12_daudet_64kb.mp3",
+    "size": 6169622,
+    "duration": 771
+   },
+   {
+    "title": "Ballades en prose",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_13_daudet_64kb.mp3",
+    "size": 5130367,
+    "duration": 641
+   },
+   {
+    "title": "Le portefeuille de Bixiou",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_14_daudet_64kb.mp3",
+    "size": 4534566,
+    "duration": 566
+   },
+   {
+    "title": "La légende de l'homme à la cervelle d'or",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_15_daudet_64kb.mp3",
+    "size": 3374874,
+    "duration": 421
+   },
+   {
+    "title": "Le poète Mistral",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_16_daudet_64kb.mp3",
+    "size": 5642576,
+    "duration": 705
+   },
+   {
+    "title": "Les trois messes basses",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_17_daudet_64kb.mp3",
+    "size": 7238135,
+    "duration": 904
+   },
+   {
+    "title": "Les oranges",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_18_daudet_64kb.mp3",
+    "size": 3533553,
+    "duration": 441
+   },
+   {
+    "title": "Les deux auberges",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_19_daudet_64kb.mp3",
+    "size": 3447036,
+    "duration": 430
+   },
+   {
+    "title": "À Milianah",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_20_daudet_64kb.mp3",
+    "size": 9151134,
+    "duration": 1143
+   },
+   {
+    "title": "Les sauterelles",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_21_daudet_64kb.mp3",
+    "size": 3673988,
+    "duration": 459
+   },
+   {
+    "title": "L'élixir du révérend père Gaucher",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_22_daudet_64kb.mp3",
+    "size": 7885274,
+    "duration": 985
+   },
+   {
+    "title": "En Camargue",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_23_daudet_64kb.mp3",
+    "size": 8546765,
+    "duration": 1068
+   },
+   {
+    "title": "Nostalgies de caserne",
+    "url": "https://archive.org/download/lettres_de_mon_moulin_naf_0901_librivox/lettresdemonmoulin_24_daudet_64kb.mp3",
+    "size": 2504120,
+    "duration": 312
+   }
+  ]
+ },
+ {
+  "id": "tour_du_monde_en_80_jours_librivox",
+  "title": "Le tour du monde en quatre-vingts jours",
+  "author": "Verne, Jules",
+  "summary": "Phileas Fogg et Passepartout autour du monde.",
+  "age": "9+",
+  "language": "fr",
+  "source": {
+   "name": "LibriVox",
+   "url": "https://archive.org/details/tour_du_monde_en_80_jours_librivox",
+   "host": "archive.org"
+  },
+  "license": "Domaine public",
+  "voice": {
+   "kind": "human",
+   "detail": "Lecteurs bénévoles LibriVox (enregistrements humains, aucune synthèse)",
+   "readers": [
+    "Alex Foster",
+    "CarlManchester",
+    "Christophe",
+    "Claire Goget",
+    "Elisa",
+    "Ezwa",
+    "Faris"
+   ]
+  },
+  "duration": 29122,
+  "downloadSize": 233109299,
+  "chapters": [
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_01_verne_64kb.mp3",
+    "size": 5789070,
+    "duration": 723
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_02_verne_64kb.mp3",
+    "size": 4677508,
+    "duration": 584
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_03_verne_64kb.mp3",
+    "size": 7785034,
+    "duration": 973
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_04_verne_64kb.mp3",
+    "size": 3804600,
+    "duration": 475
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_05_verne_64kb.mp3",
+    "size": 3926853,
+    "duration": 490
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_06_verne_64kb.mp3",
+    "size": 6860300,
+    "duration": 857
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_07_verne_64kb.mp3",
+    "size": 3253730,
+    "duration": 406
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_08_verne_64kb.mp3",
+    "size": 3803764,
+    "duration": 475
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_09_verne_64kb.mp3",
+    "size": 7967264,
+    "duration": 995
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_10_verne_64kb.mp3",
+    "size": 5720525,
+    "duration": 715
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_11_verne_64kb.mp3",
+    "size": 8570798,
+    "duration": 1071
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_12_verne_64kb.mp3",
+    "size": 7008675,
+    "duration": 876
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_13_verne_64kb.mp3",
+    "size": 6569818,
+    "duration": 821
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_14_verne_64kb.mp3",
+    "size": 7867790,
+    "duration": 983
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_15_verne_64kb.mp3",
+    "size": 6427085,
+    "duration": 803
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_16_verne_64kb.mp3",
+    "size": 5714047,
+    "duration": 714
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_17_verne_64kb.mp3",
+    "size": 6849224,
+    "duration": 856
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_18_verne_64kb.mp3",
+    "size": 6980881,
+    "duration": 872
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_19_verne_64kb.mp3",
+    "size": 7224133,
+    "duration": 903
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_20_verne_64kb.mp3",
+    "size": 6286651,
+    "duration": 785
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_21_verne_64kb.mp3",
+    "size": 8709978,
+    "duration": 1088
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_22_verne_64kb.mp3",
+    "size": 7061129,
+    "duration": 882
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_23_verne_64kb.mp3",
+    "size": 6338687,
+    "duration": 792
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_24_verne_64kb.mp3",
+    "size": 6574207,
+    "duration": 821
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_25_verne_64kb.mp3",
+    "size": 6988404,
+    "duration": 873
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_26_verne_64kb.mp3",
+    "size": 6388842,
+    "duration": 798
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_27_verne_64kb.mp3",
+    "size": 7011392,
+    "duration": 876
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_28_verne_64kb.mp3",
+    "size": 8569962,
+    "duration": 1071
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_29_verne_64kb.mp3",
+    "size": 7595072,
+    "duration": 949
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_30_verne_64kb.mp3",
+    "size": 7509808,
+    "duration": 938
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_31_verne_64kb.mp3",
+    "size": 7002615,
+    "duration": 875
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_32_verne_64kb.mp3",
+    "size": 4088603,
+    "duration": 511
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_33_verne_64kb.mp3",
+    "size": 8426184,
+    "duration": 1053
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_34_verne_64kb.mp3",
+    "size": 4807075,
+    "duration": 600
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_35_verne_64kb.mp3",
+    "size": 5761067,
+    "duration": 720
+   },
+   {
+    "title": "Tour du Monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_36_verne_64kb.mp3",
+    "size": 3770118,
+    "duration": 471
+   },
+   {
+    "title": "Tour du monde",
+    "url": "https://archive.org/download/tour_du_monde_en_80_jours_librivox/tour_monde_37_verne_64kb.mp3",
+    "size": 3418406,
+    "duration": 427
+   }
+  ]
+ }
+]

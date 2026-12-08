@@ -30,7 +30,7 @@ export async function decodeToMono(blob: Blob): Promise<Float32Array> {
 }
 
 /** Raise quiet recordings so the peak reaches ~-1 dB (gain capped at x4). */
-function normalize(samples: Float32Array) {
+export function normalize(samples: Float32Array) {
   let peak = 0
   for (const s of samples) peak = Math.max(peak, Math.abs(s))
   if (peak <= 0) return
@@ -69,7 +69,7 @@ export async function toLuniiMp3(blob: Blob, opts: { normalize?: boolean } = {})
   if (isLuniiMp3(bytes)) return bytes
   const samples = await decodeToMono(blob)
   if (opts.normalize !== false) normalize(samples)
-  return encodeMp3(samples)
+  return encodeMp3Async(samples)
 }
 
 export async function duration(blob: Blob): Promise<number> {
@@ -84,4 +84,33 @@ export async function duration(blob: Blob): Promise<number> {
     a.onerror = () => resolve(0)
     a.src = url
   })
+}
+
+let worker: Worker | null = null
+let seq = 0
+const pending = new Map<number, (b: Uint8Array) => void>()
+
+/** Same as encodeMp3, in a Web Worker. */
+export function encodeMp3Async(samples: Float32Array, kbps = 128): Promise<Uint8Array> {
+  if (!worker) {
+    worker = new Worker(new URL('./mp3.worker.ts', import.meta.url), { type: 'module' })
+    worker.onmessage = (e: MessageEvent<{ id: number; out: Uint8Array }>) => {
+      pending.get(e.data.id)?.(e.data.out)
+      pending.delete(e.data.id)
+    }
+  }
+  const id = ++seq
+  return new Promise((resolve) => {
+    pending.set(id, resolve)
+    worker!.postMessage({ id, samples, kbps }, [samples.buffer])
+  })
+}
+
+/** First seconds of a recording, with a short fade out. */
+export function head(samples: Float32Array, seconds: number): Float32Array {
+  const n = Math.min(samples.length, Math.round(seconds * RATE))
+  const out = samples.slice(0, n)
+  const fade = Math.min(n, Math.round(0.6 * RATE))
+  for (let i = 0; i < fade; i++) out[n - 1 - i] *= i / fade
+  return out
 }

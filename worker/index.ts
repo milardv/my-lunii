@@ -184,6 +184,32 @@ async function library(req: Request, env: Env, parts: string[]) {
   return text('Méthode non prise en charge', 405)
 }
 
+// Catalogue (metadata and download links only, never audio): a single JSON document.
+async function catalog(req: Request, env: Env) {
+  if (req.method === 'GET') return new Response((await env.LIBRARY.get('catalog')) ?? 'null', { headers: { 'content-type': 'application/json' } })
+  if (req.method === 'PUT') {
+    const body = await req.text()
+    if (body.length > 5_000_000) return text('Catalogue trop gros', 413)
+    const parsed = JSON.parse(body) as { books?: unknown[] }
+    if (!Array.isArray(parsed.books)) return text('Catalogue invalide', 400)
+    await env.LIBRARY.put('catalog', body)
+    return text('ok', 200)
+  }
+  return text('Méthode non prise en charge', 405)
+}
+
+/** Reader names from the LibriVox API (no CORS there, hence the relay). */
+async function librivoxReaders(url: URL) {
+  const id = url.searchParams.get('id') ?? ''
+  const title = (url.searchParams.get('title') ?? '').slice(0, 40)
+  if (!id || !title) return json([])
+  const res = await fetch(`https://librivox.org/api/feed/audiobooks?title=${encodeURIComponent('^' + title)}&extended=1&format=json`, { headers: { 'user-agent': 'my-lunii' } })
+  if (!res.ok) return json([])
+  const data = (await res.json()) as { books?: { url_iarchive: string; sections: { readers: { display_name: string }[] }[] }[] }
+  const book = data.books?.find((b) => b.url_iarchive.includes(id))
+  return json([...new Set(book?.sections.flatMap((s) => s.readers.map((r) => r.display_name)) ?? [])])
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url)
@@ -199,6 +225,8 @@ export default {
         } else if (!(await validToken(env, tokenOf(req)))) res = text('Code requis', 401)
         else if (parts[0] === 'session') res = json({ ok: true })
         else if (parts[0] === 'library') res = await library(req, env, parts.slice(1))
+        else if (parts[0] === 'catalog') res = await catalog(req, env)
+        else if (parts[0] === 'librivox-readers') res = await librivoxReaders(url)
         else res = text('Introuvable', 404)
       } catch (e) {
         console.error('API error', url.pathname, e)
