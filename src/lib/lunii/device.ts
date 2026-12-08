@@ -6,7 +6,8 @@ import { toLuniiBmp } from './bmp'
 import { toLuniiMp3 } from './audio'
 
 export type DeviceInfo = { firmware: string; serial: string; mdVersion: number; deviceKey: Uint32Array | null }
-export type DevicePack = { uuid: string; folder: string; present: boolean }
+/** broken: files missing or empty (e.g. an interrupted copy); the Lunii ignores such packs. */
+export type DevicePack = { uuid: string; folder: string; present: boolean; broken?: string }
 export type Progress = (step: string, done: number, total: number) => void
 
 async function dir(root: FileSystemDirectoryHandle, path: string[], create = false) {
@@ -28,6 +29,16 @@ async function writeFile(root: FileSystemDirectoryHandle, path: string, data: Ui
   const w = await (await d.getFileHandle(parts.at(-1)!, { create: true })).createWritable()
   await w.write(data as Uint8Array<ArrayBuffer>)
   await w.close()
+}
+
+async function fileSize(root: FileSystemDirectoryHandle, path: string): Promise<number | null> {
+  try {
+    const parts = path.split('/')
+    const d = await dir(root, parts.slice(0, -1))
+    return (await (await d.getFileHandle(parts.at(-1)!)).getFile()).size
+  } catch {
+    return null
+  }
 }
 
 async function exists(root: FileSystemDirectoryHandle, path: string) {
@@ -99,7 +110,40 @@ export class LuniiDevice {
     const content = await this.root.getDirectoryHandle('.content')
     const folders = new Set<string>()
     for await (const [name, h] of content.entries()) if (h.kind === 'directory') folders.add(name.toUpperCase())
-    return (await this.readOrder()).map((uuid) => ({ uuid, folder: folderOf(uuid), present: folders.has(folderOf(uuid)) }))
+    return Promise.all(
+      (await this.readOrder()).map(async (uuid) => {
+        const present = folders.has(folderOf(uuid))
+        return { uuid, folder: folderOf(uuid), present, broken: present ? await this.checkPack(uuid) : undefined }
+      }),
+    )
+  }
+
+  /** Returns a reason if the pack cannot be played, undefined if it looks complete. */
+  async checkPack(uuid: string): Promise<string | undefined> {
+    const base = `.content/${folderOf(uuid)}`
+    for (const f of ['ni', 'li', 'ri', 'si']) if (!(await fileSize(this.root, `${base}/${f}`))) return `fichier ${f} manquant`
+    if (this.info.deviceKey) {
+      // bt is the ciphered start of ri: 64 bytes, or less for very small packs.
+      const expected = Math.min(64, (await fileSize(this.root, `${base}/ri`))! & ~3)
+      if ((await fileSize(this.root, `${base}/bt`)) !== expected) return 'fichier bt manquant'
+    }
+    try {
+      const [ri, si] = await Promise.all(['ri', 'si'].map((f) => readFile(this.root, `${base}/${f}`)))
+      for (const [index, folder] of [[ri, 'rf'], [si, 'sf']] as const) {
+        const count = Math.floor(index.length / 12)
+        const d = await dir(this.root, ['.content', folderOf(uuid), folder, '000'])
+        let files = 0
+        for await (const h of d.values()) {
+          if (h.kind !== 'file') continue
+          if ((await (h as FileSystemFileHandle).getFile()).size === 0) return `fichier vide dans ${folder}`
+          files++
+        }
+        if (files < count) return `${count - files} fichier(s) manquant(s) dans ${folder}`
+      }
+    } catch {
+      return 'dossiers rf/sf illisibles'
+    }
+    return undefined
   }
 
   /** Space taken on the drive: per pack folder, and everything else. */
@@ -158,6 +202,10 @@ export class LuniiDevice {
     }
 
     const folder = folderOf(pack.uuid)
+    // Unlist the pack while it is rewritten: an interrupted copy must never stay visible to the Lunii.
+    const before = await this.readOrder()
+    const position = before.indexOf(pack.uuid)
+    if (position >= 0) await this.writeOrder(before.filter((u) => u !== pack.uuid))
     const content = await this.root.getDirectoryHandle('.content')
     await content.removeEntry(folder, { recursive: true }).catch(() => {})
     const base = `.content/${folder}`
@@ -175,8 +223,14 @@ export class LuniiDevice {
       onProgress('Copie sur la Lunii', done++, files.length)
       await writeFile(this.root, `${base}/${path}`, data)
     }
-    const order = await this.readOrder()
-    if (!order.includes(pack.uuid)) await this.writeOrder([...order, pack.uuid])
+    onProgress('Vérification', files.length, files.length)
+    for (const [path, data] of files) {
+      const size = await fileSize(this.root, `${base}/${path}`)
+      if (size !== data.length) throw new Error(`Copie incomplète : ${path} (${size ?? 0} / ${data.length} octets). Réessaie sans débrancher la Lunii.`)
+    }
+    const order = (await this.readOrder()).filter((u) => u !== pack.uuid)
+    order.splice(position >= 0 ? Math.min(position, order.length) : order.length, 0, pack.uuid)
+    await this.writeOrder(order)
     onProgress('Terminé', files.length, files.length)
   }
 

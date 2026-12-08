@@ -114,15 +114,16 @@ function PackRow({ pack, onDragEnd, share, highlight, onHover }: { pack: PackInf
         <div className="meta-chips">
           {pack.official ? <span className="chip chip-accent">Officielle</span> : <span className="chip chip-teal">Perso</span>}
           {!pack.present && <span className="chip chip-danger">Fichiers manquants</span>}
-          {pack.update && <span className="chip chip-accent">Nouvelles images disponibles</span>}
+          {pack.update && !pack.broken && <span className="chip chip-accent">Nouvelles images disponibles</span>}
+          {pack.broken && <span className="chip chip-danger" title={pack.broken}>Copie incomplète : invisible sur la Lunii</span>}
           <span className="chip tabular">{pack.folder}</span>
         </div>
       </div>
       <PackShare {...share} />
       <div className="pack-actions">
-        {pack.update && (
-          <button className="btn btn-sm btn-accent" disabled={!!busy} onClick={() => run('update', async () => install(pack.update!.pack))} title="Remplacer par la version de cet ordinateur">
-            <RefreshCw /> Mettre à jour
+        {(pack.update || (pack.broken && pack.local)) && (
+          <button className="btn btn-sm btn-accent" disabled={!!busy} onClick={() => run('update', async () => install((pack.update ?? pack.local)!.pack))} title="Recopier la version de cet ordinateur">
+            <RefreshCw /> {pack.broken ? 'Réparer' : 'Mettre à jour'}
           </button>
         )}
         <button className="btn btn-sm" disabled={!pack.present || !!busy} onClick={() => run('tree', async () => openEditor(await read(), { readOnly: true }))}>

@@ -9,7 +9,7 @@ import { assetBlob, squareOne } from '../lib/pack'
 import type { Draft } from '../lib/store'
 
 /** update: newer local copy (e.g. a catalogue book with new images) that can replace the one on the Lunii. */
-export type PackInfo = DevicePack & { title: string; cover: string | null; official: boolean; update?: Draft }
+export type PackInfo = DevicePack & { title: string; cover: string | null; official: boolean; update?: Draft; local?: Draft }
 type Status = 'unsupported' | 'idle' | 'reconnect' | 'connected'
 
 type Ctx = {
@@ -55,9 +55,9 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
             console.warn('Lecture du pack impossible', p.uuid, e)
           }
         }
-        const draft = drafts.find((x) => x.pack.uuid === p.uuid && x.bookId)
-        const update = draft && (draft.imagesVersion ?? 0) > (meta?.imagesVersion ?? 1) ? draft : undefined
-        return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta, update }
+        const local = drafts.find((x) => x.pack.uuid === p.uuid)
+        const update = local?.bookId && (local.imagesVersion ?? 0) > (meta?.imagesVersion ?? 1) ? local : undefined
+        return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta, update, local }
       }),
     )
     setPacks(infos)

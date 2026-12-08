@@ -53,6 +53,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }
       const title = pack.story.title
       const id = toast.loading(`Installation de « ${title} »`, { description: <Progress value={0} /> })
+      // Closing or reloading the page in the middle of a copy would leave a damaged pack.
+      const guard = (e: BeforeUnloadEvent) => e.preventDefault()
+      window.addEventListener('beforeunload', guard)
       try {
         const replacing = await device.hasPack(pack.uuid)
         await device.installPack(pack, (step, done, total) =>
@@ -68,13 +71,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         )
         const draft = (await store.drafts()).find((d) => d.pack.uuid === pack.uuid)
         await store.saveMeta(pack.uuid, { title, description: pack.story.description, imagesVersion: draft?.imagesVersion })
-        toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Éjecte la Lunii avant de la débrancher.' })
+        toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Copie vérifiée. Éjecte la Lunii (icône ⏏ du gestionnaire de fichiers) avant de la débrancher.', duration: 8000 })
         await refresh()
         return true
       } catch (e) {
         console.error('Installation échouée', pack.uuid, e)
         toast.error('Installation échouée', { id, description: String((e as Error).message ?? e) })
+        await refresh()
         return false
+      } finally {
+        window.removeEventListener('beforeunload', guard)
       }
     },
     [device, refresh],

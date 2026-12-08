@@ -8,6 +8,7 @@ import { isLuniiMp3, encodeMp3 } from '../src/lib/lunii/audio'
 import { decodeRle4, encodeRle4, isLuniiBmp } from '../src/lib/lunii/bmp'
 
 const ROOT = process.env.LUNII_COPY!
+const READONLY = process.env.LUNII_CHECK
 ;(globalThis as any).ImageData = class { data: Uint8ClampedArray; constructor(public width: number, public height: number) { this.data = new Uint8ClampedArray(width * height * 4) } }
 
 class FileH {
@@ -28,6 +29,12 @@ class DirH {
 
 const assert = (c: unknown, m: string) => { if (!c) { console.error('FAIL', m); process.exit(1) } else console.log('ok  ', m) }
 
+if (READONLY) {
+  // Read-only health check of a real device: node test/roundtrip.test.ts with LUNII_CHECK=/media/$USER/LUNII
+  const d = await LuniiDevice.open(new DirH(READONLY) as any)
+  for (const p of await d.listPacks()) console.log(p.folder, p.present ? (p.broken ?? 'OK') : 'absent')
+  process.exit(0)
+}
 const dev = await LuniiDevice.open(new DirH(ROOT) as any)
 assert(dev.info.firmware === '2.19' && dev.info.deviceKey, `device fw ${dev.info.firmware}, key present`)
 const [orig] = await dev.listPacks()
@@ -71,5 +78,10 @@ assert(isLuniiMp3(new Uint8Array(await b2!.arrayBuffer())), 'audio readable afte
 const sizeOrig = fs.readdirSync(path.join(ROOT, '.content/4CDF38C6/sf/000')).length
 const sizeCopy = fs.readdirSync(path.join(ROOT, '.content/DEADBEEF/sf/000')).length
 assert(sizeOrig === sizeCopy, `same number of sounds (${sizeCopy})`)
+assert((await dev.listPacks())[1].broken === undefined, 'reinstalled pack passes the integrity check')
+fs.writeFileSync(path.join(ROOT, '.content/DEADBEEF/sf/000/00000003'), '')
+assert(/vide/.test((await dev.listPacks())[1].broken ?? ''), 'empty sound file is reported as broken')
+fs.rmSync(path.join(ROOT, '.content/DEADBEEF/bt'))
+assert(/bt/.test((await dev.listPacks())[1].broken ?? ''), 'missing bt is reported as broken')
 await dev.removePack(copyUuid)
 assert((await dev.listPacks()).length === 1 && !fs.existsSync(path.join(ROOT, '.content/DEADBEEF')), 'remove pack cleans .pi and folder')
