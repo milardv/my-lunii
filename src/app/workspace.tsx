@@ -76,7 +76,14 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         return true
       } catch (e) {
         console.error('Installation échouée', pack.uuid, e)
-        toast.error('Installation échouée', { id, description: String((e as Error).message ?? e) })
+        const name = (e as Error).name
+        if (name === 'InvalidStateError' || name === 'NoModificationAllowedError')
+          toast.error('La Lunii est en lecture seule', {
+            id,
+            duration: 20000,
+            description: 'Son système de fichiers est abîmé (souvent après un débranchement sans éjecter) et l’ordinateur l’a protégé. Répare-le : éjecte, lance « sudo fsck.vfat -a /dev/sdX1 », puis rebranche. Rien n’a été perdu.',
+          })
+        else toast.error('Installation échouée', { id, description: String((e as Error).message ?? e) })
         await refresh()
         return false
       } finally {
