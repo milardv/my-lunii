@@ -1,7 +1,7 @@
-import { createElement, useEffect, useMemo, useRef, useState } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ImageUp, Search } from 'lucide-react'
 import { ICONS as ICON_MAP } from './icons'
+import { iconImage } from '../lib/picto'
 import { H, W, levelsToImageData, toLevels } from '../lib/lunii/bmp'
 import { Modal, ModalHead, Switch } from '../components/ui'
 
@@ -10,24 +10,6 @@ const EMOJIS = '🐱 🐶 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵
 
 type Mode = 'picto' | 'emoji' | 'photo'
 type Props = { open: boolean; onClose: () => void; onSave: (png: Blob) => void; title?: string }
-
-const svgCache = new Map<string, Promise<HTMLImageElement>>()
-function iconImage(name: string, color: string): Promise<HTMLImageElement> {
-  const key = `${name}:${color}`
-  let p = svgCache.get(key)
-  if (!p) {
-    const Icon = ICON_MAP[name]
-    const svg = renderToStaticMarkup(createElement(Icon, { size: 240, color, strokeWidth: 1.75 }))
-    p = new Promise((resolve, reject) => {
-      const img = new Image()
-      img.onload = () => resolve(img)
-      img.onerror = reject
-      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-    })
-    svgCache.set(key, p)
-  }
-  return p
-}
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
   const lines: string[] = []

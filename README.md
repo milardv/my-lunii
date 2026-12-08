@@ -7,7 +7,15 @@ PWA pour gérer une Lunii (Fabrique à Histoires **V1/V2**) depuis le navigateur
 - **Atelier** : éditeur d’histoires : pictos/émojis/photo avec aperçu 16 niveaux de gris, enregistrement au micro, import d’images et de sons, menus à la molette, simulateur de Lunii, annuler/rétablir, sauvegarde automatique (IndexedDB).
 - **Bibliothèque** : stock d’histoires sur Cloudflare Workers KV (gratuit, sans carte bancaire : 1 Go), protégé par un code.
 
+- **Découvrir** : livres audio gratuits lus par des voix humaines (LibriVox, domaine public), téléchargés **en local uniquement** et convertis en histoire Lunii. Le catalogue (liens, provenance, voix, tailles) est sauvegardé en ligne.
+
 Format d’échange : archives `.zip` STUdio (`story.json` + `assets/`).
+
+## Images générées
+
+Les règles sont dans [`config/images.json`](config/images.json) : noir et blanc strict, 320 × 240 compatible Lunii, un picto schématique choisi d’après les mots du titre de l’épisode (liste `motsCles`, modifiable), titre court en gras. Le bouton « Refaire les images » d’un livre téléchargé applique les règles en vigueur.
+
+Catalogue intégré : `node scripts/build-catalog.mjs` régénère `src/catalog/seed.json` depuis archive.org et LibriVox.
 
 ## Navigateur
 

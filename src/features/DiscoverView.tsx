@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { toast } from 'sonner'
-import { BookOpen, Check, Cloud, CloudOff, Download, ExternalLink, HardDrive, Info, Mic, Pencil, Plus, Search, Usb, X } from 'lucide-react'
+import { BookOpen, Check, ImageUp, Cloud, CloudOff, Download, ExternalLink, HardDrive, Info, Mic, Pencil, Plus, Search, Usb, X } from 'lucide-react'
 import { bookFromArchive, downloads, loadCatalog, saveCatalog } from '../catalog/catalog'
-import { buildPack } from '../catalog/build'
+import { buildPack, restyle } from '../catalog/build'
 import { luniiSize, type Book, type Catalog, type ExternalSource, type Voice } from '../catalog/types'
 import { store } from '../lib/store'
 import { uid } from '../lib/pack'
@@ -145,6 +145,24 @@ function BookCard({ book, index, draftId, onDownloaded, onRemoveLocal, onRemoveB
                 <Usb /> Installer
               </button>
               <button className="btn btn-sm" onClick={openDraft}><Pencil /> Atelier</button>
+              <button
+                className="btn btn-sm btn-icon"
+                title="Refaire les images (règles de config/images.json)"
+                aria-label="Refaire les images"
+                onClick={async () => {
+                  const d = (await store.drafts()).find((x) => x.id === draftId)
+                  if (!d) return onRemoveLocal()
+                  const id = toast.loading('Nouvelles images…')
+                  try {
+                    await store.saveDraft({ ...d, pack: await restyle(d.pack), updatedAt: Date.now() })
+                    toast.success('Images refaites', { id, description: 'Noir et blanc, un picto par épisode.' })
+                  } catch (e) {
+                    toast.error('Images impossibles à refaire', { id, description: String((e as Error).message ?? e) })
+                  }
+                }}
+              >
+                <ImageUp />
+              </button>
               <HoldButton label="" onConfirm={async () => { await store.deleteDraft(draftId); onRemoveLocal(); toast.success('Copie locale supprimée') }} />
             </motion.div>
           ) : (
@@ -237,7 +255,7 @@ export function DiscoverView() {
         <Info />
         <div className="grow">
           <b>Les livres sont téléchargés uniquement sur cet appareil.</b>
-          <p>L’espace en ligne est limité à 1 Go : il ne garde que le catalogue (liens de téléchargement, provenance, voix, tailles). Les fichiers audio restent dans ce navigateur, puis vont sur la Lunii.</p>
+          <p>L’espace en ligne est limité à 1 Go : il ne garde que le catalogue (liens de téléchargement, provenance, voix, tailles). Les fichiers audio restent dans ce navigateur, puis vont sur la Lunii. Chaque écran reçoit une image en noir et blanc : un picto simple choisi d’après le titre de l’épisode.</p>
           <div className="meta-chips" style={{ marginTop: 8 }}>
             <span className={`chip ${state.online ? 'chip-teal' : 'chip-accent'}`}>
               {state.online ? <><Cloud /> Catalogue sauvegardé en ligne</> : <><CloudOff /> Catalogue local (bibliothèque non connectée)</>}

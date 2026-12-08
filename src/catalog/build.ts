@@ -1,49 +1,10 @@
 // Turns a catalogue book into a Lunii pack: cover, a menu with one entry per chapter, and the chapters.
 import { CONTROLS, uid, type ActionNode, type Pack, type StageNode, type Story } from '../lib/pack'
 import { decodeToMono, encodeMp3Async, head, normalize } from '../lib/lunii/audio'
-import { H, W } from '../lib/lunii/bmp'
+import { illustrate } from '../lib/picto'
 import type { Book } from './types'
 
 export type BuildProgress = (label: string, done: number, total: number) => void
-
-function wrap(ctx: OffscreenCanvasRenderingContext2D, text: string, max: number) {
-  const lines: string[] = []
-  let line = ''
-  for (const word of text.split(/\s+/)) {
-    const next = line ? `${line} ${word}` : word
-    if (ctx.measureText(next).width > max && line) {
-      lines.push(line)
-      line = word
-    } else line = next
-  }
-  if (line) lines.push(line)
-  return lines
-}
-
-async function card(title: string, subtitle: string, badge: string): Promise<Blob> {
-  await document.fonts.load('900 30px "Nunito Variable"').catch(() => {})
-  const c = new OffscreenCanvas(W, H)
-  const ctx = c.getContext('2d')!
-  ctx.fillStyle = '#ffffff'
-  ctx.fillRect(0, 0, W, H)
-  ctx.fillStyle = '#1f1b16'
-  ctx.textAlign = 'center'
-  ctx.font = '900 54px "Nunito Variable", system-ui, sans-serif'
-  ctx.textBaseline = 'top'
-  ctx.fillText(badge, W / 2, 16)
-  let size = 30
-  let lines: string[] = []
-  do {
-    ctx.font = `900 ${size}px "Nunito Variable", system-ui, sans-serif`
-    lines = wrap(ctx, title, W - 28)
-    size -= 2
-  } while (lines.length * size * 1.15 > 110 && size > 14)
-  lines.slice(0, 4).forEach((l, i) => ctx.fillText(l, W / 2, 88 + i * size * 1.15))
-  ctx.font = '700 15px "Nunito Variable", system-ui, sans-serif'
-  ctx.fillStyle = '#555'
-  ctx.fillText(subtitle.slice(0, 40), W / 2, H - 28)
-  return c.convertToBlob({ type: 'image/png' })
-}
 
 /** archive.org mirrors fail now and then: retry a few times before giving up. */
 async function fetchWithRetry(url: string, signal?: AbortSignal, tries = 4): Promise<Blob> {
@@ -88,7 +49,7 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     chapters.push({
       full: add(mp3(full), 'mp3'),
       teaser: add(mp3(short), 'mp3'),
-      image: add(await card(ch.title, book.title, total > 1 ? String(i + 1) : '♪'), 'png'),
+      image: add(await illustrate({ title: ch.title, context: book.title, number: total > 1 ? i + 1 : undefined }), 'png'),
     })
   }
   onProgress('Création de l’histoire', total, total)
@@ -97,7 +58,7 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     uuid: uid(),
     type: 'stage',
     name: 'Couverture',
-    image: add(await card(book.title, book.author, '☾'), 'png'),
+    image: add(await illustrate({ title: book.title, context: book.summary }), 'png'),
     audio: coverAudio,
     okTransition: null,
     homeTransition: null,
@@ -145,4 +106,32 @@ export async function buildPack(book: Book, onProgress: BuildProgress, signal?: 
     actionNodes: actions,
   }
   return { uuid: cover.uuid, story, assets }
+}
+
+/** Redraw every screen of a downloaded book with the current image rules (config/images.json). */
+export async function restyle(pack: Pack, onProgress?: BuildProgress): Promise<Pack> {
+  const assets = { ...pack.assets }
+  const story = structuredClone(pack.story)
+  const stories = story.stageNodes
+  const byTitle = new Map<string, string>()
+  for (const [i, s] of stories.entries()) {
+    onProgress?.('Nouvelles images', i, stories.length)
+    let opts: { title: string; context?: string; number?: number }
+    const numbered = s.name.match(/^(\d+)\. (.*)$/)
+    if (s.squareOne) opts = { title: story.title, context: story.description }
+    else if (numbered) opts = { title: numbered[2], context: story.title, number: Number(numbered[1]) }
+    else opts = { title: s.name.replace(/ \(lecture\)$/, ''), context: story.title }
+    const key = JSON.stringify(opts.title)
+    // A chapter's menu entry and its reading screen share the same image.
+    let name = s.squareOne ? undefined : byTitle.get(key)
+    if (!name) {
+      name = `${uid()}.png`
+      assets[name] = { blob: await illustrate(opts), ready: false }
+      if (!s.squareOne) byTitle.set(key, name)
+    }
+    s.image = name
+  }
+  const used = new Set(stories.flatMap((s) => [s.image, s.audio]))
+  for (const k of Object.keys(assets)) if (!used.has(k)) delete assets[k]
+  return { ...pack, story, assets }
 }
