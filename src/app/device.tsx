@@ -111,7 +111,7 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
     const id = toast.loading('Éjection de la Lunii…')
     const result = await ejectLunii()
     if (result?.ok) {
-      toast.success('Lunii éjectée : tu peux la débrancher', { id, description: result.poweredOff ? 'Sa mémoire est enregistrée et le port USB est coupé.' : 'Sa mémoire est enregistrée.' })
+      toast.success('Lunii éjectée : tu peux la débrancher', { id, description: result.poweredOff ? 'Sa mémoire est enregistrée et le port USB est coupé. Inutile de passer en plus par ⏏ du gestionnaire de fichiers.' : 'Sa mémoire est enregistrée.' })
       return
     }
     if (result) {
