@@ -66,7 +66,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             ),
           }),
         )
-        await store.saveMeta(pack.uuid, { title, description: pack.story.description })
+        const draft = (await store.drafts()).find((d) => d.pack.uuid === pack.uuid)
+        await store.saveMeta(pack.uuid, { title, description: pack.story.description, imagesVersion: draft?.imagesVersion })
         toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Éjecte la Lunii avant de la débrancher.' })
         await refresh()
         return true

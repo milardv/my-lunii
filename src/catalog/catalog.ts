@@ -4,6 +4,9 @@ import seed from './seed.json'
 import { EXTERNAL } from './external'
 import type { Book, Catalog, Chapter } from './types'
 import { AuthError, remoteConfig } from '../lib/remote'
+import { store } from '../lib/store'
+import { IMAGES_VERSION } from '../lib/picto'
+import { restyle } from './build'
 
 const db = createStore('my-lunii-catalog', 'kv')
 const SEED: Catalog = { books: seed as Book[], external: EXTERNAL, updatedAt: '' }
@@ -89,4 +92,19 @@ export const downloads = {
   get: (bookId: string) => get<string>(`dl:${bookId}`, db),
   set: (bookId: string, draftId: string) => set(`dl:${bookId}`, draftId, db),
   remove: (bookId: string) => del(`dl:${bookId}`, db),
+}
+
+/** Redraw downloaded books made with older image rules. Returns how many were updated. */
+export async function migrateDownloads(books?: Book[]): Promise<number> {
+  const list = books ?? ((await get<Catalog>('catalog', db)) ?? SEED).books
+  const drafts = await store.drafts()
+  let n = 0
+  for (const book of list) {
+    const draftId = await downloads.get(book.id)
+    const d = drafts.find((x) => x.id === draftId)
+    if (!d || d.imagesVersion === IMAGES_VERSION) continue
+    await store.saveDraft({ ...d, pack: await restyle(d.pack, book), updatedAt: Date.now(), bookId: book.id, imagesVersion: IMAGES_VERSION })
+    n++
+  }
+  return n
 }

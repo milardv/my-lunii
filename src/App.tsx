@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { toast } from 'sonner'
+import { migrateDownloads } from './catalog/catalog'
 import { motion } from 'motion/react'
 import { Toaster } from 'sonner'
 import { Compass, Library, Palette, Usb } from 'lucide-react'
@@ -22,6 +24,15 @@ const TABS: { id: Tab; label: string; icon: typeof Usb }[] = [
 function Shell() {
   const [tab, setTab] = useState<Tab>('device')
   const { status, device, connect, reconnect } = useDevice()
+  // Downloaded books made with older image rules are redrawn once, at startup.
+  useEffect(() => {
+    void migrateDownloads().then((n) => {
+      if (!n) return
+      toast.success(`Nouvelles images pour ${n} livre${n > 1 ? 's' : ''}`, { description: 'Si déjà installés, utilise « Mettre à jour » dans Ma Lunii.' })
+      window.dispatchEvent(new Event('my-lunii:drafts-changed'))
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const on = status === 'connected'
   return (
     <div className="app">

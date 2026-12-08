@@ -4,7 +4,8 @@ import type { Pack } from './pack'
 
 const db = createStore('my-lunii', 'kv')
 
-export type PackMeta = { title: string; description?: string; cover?: Blob }
+/** imagesVersion: image rules used by the copy installed on the Lunii (catalogue books). */
+export type PackMeta = { title: string; description?: string; cover?: Blob; imagesVersion?: number }
 /** bookId/imagesVersion: set for books downloaded from the catalogue, to redraw their images when the rules change. */
 export type Draft = { id: string; pack: Pack; updatedAt: number; bookId?: string; imagesVersion?: number }
 

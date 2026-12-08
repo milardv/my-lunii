@@ -6,7 +6,10 @@ import { store } from '../lib/store'
 import { displayUrl } from '../lib/display'
 import { assetBlob, squareOne } from '../lib/pack'
 
-export type PackInfo = DevicePack & { title: string; cover: string | null; official: boolean }
+import type { Draft } from '../lib/store'
+
+/** update: newer local copy (e.g. a catalogue book with new images) that can replace the one on the Lunii. */
+export type PackInfo = DevicePack & { title: string; cover: string | null; official: boolean; update?: Draft }
 type Status = 'unsupported' | 'idle' | 'reconnect' | 'connected'
 
 type Ctx = {
@@ -38,6 +41,7 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
 
   const load = useCallback(async (d: LuniiDevice) => {
     const list = await d.listPacks()
+    const drafts = await store.drafts()
     const infos = await Promise.all(
       list.map(async (p): Promise<PackInfo> => {
         const meta = await store.meta(p.uuid)
@@ -51,7 +55,9 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
             console.warn('Lecture du pack impossible', p.uuid, e)
           }
         }
-        return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta }
+        const draft = drafts.find((x) => x.pack.uuid === p.uuid && x.bookId)
+        const update = draft && (draft.imagesVersion ?? 0) > (meta?.imagesVersion ?? 1) ? draft : undefined
+        return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta, update }
       }),
     )
     setPacks(infos)
@@ -107,6 +113,14 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
     await store.saveMeta(uuid, { ...meta, title })
     setPacks((ps) => ps?.map((p) => (p.uuid === uuid ? { ...p, title, official: false } : p)) ?? null)
   }, [])
+
+  // Local copies changed (e.g. new images): recompute which packs can be updated.
+  useEffect(() => {
+    if (!device) return
+    const onChange = () => void load(device)
+    window.addEventListener('my-lunii:drafts-changed', onChange)
+    return () => window.removeEventListener('my-lunii:drafts-changed', onChange)
+  }, [device, load])
 
   // Restore the last device on startup.
   useEffect(() => {

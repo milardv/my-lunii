@@ -229,19 +229,7 @@ export function DiscoverView() {
 
   const refreshLocal = useCallback(async (books: Book[]) => {
     const entries = await Promise.all(books.map(async (b) => [b.id, await downloads.get(b.id)] as const))
-    const all = await store.drafts()
-    const drafts = new Set(all.map((d) => d.id))
-    // Downloads made with older image rules get new images automatically.
-    const outdated = entries.flatMap(([bookId, draftId]) => {
-      const d = all.find((x) => x.id === draftId)
-      const book = books.find((b) => b.id === bookId)
-      return d && book && d.imagesVersion !== IMAGES_VERSION ? [{ d, book }] : []
-    })
-    if (outdated.length) {
-      const id = toast.loading(`Nouvelles images pour ${outdated.length} livre${outdated.length > 1 ? 's' : ''}…`)
-      for (const { d, book } of outdated) await store.saveDraft({ ...d, pack: await restyle(d.pack, book), updatedAt: Date.now(), bookId: book.id, imagesVersion: IMAGES_VERSION })
-      toast.success('Images mises à jour', { id, description: 'Un picto noir et blanc par épisode, cohérent avec chaque histoire.' })
-    }
+    const drafts = new Set((await store.drafts()).map((d) => d.id))
     setLocal(Object.fromEntries(entries.filter(([, v]) => v && drafts.has(v)) as [string, string][]))
     const est = await navigator.storage?.estimate?.()
     if (est) setQuota({ usage: est.usage ?? 0, quota: est.quota ?? 0 })
