@@ -83,7 +83,8 @@ export function newPack(title = 'Mon histoire'): Pack {
   return { uuid: cover.uuid, story, assets: {} }
 }
 
-export type Issue = { level: 'error' | 'warning'; message: string; node?: string }
+/** fixable: repaired by fixMenus (editor/ops). */
+export type Issue = { level: 'error' | 'warning'; message: string; node?: string; fixable?: boolean }
 
 export function validate(pack: Pack): Issue[] {
   const issues: Issue[] = []
@@ -107,7 +108,13 @@ export function validate(pack: Pack): Issue[] {
     if (a.options.length > 1) {
       for (const o of a.options) {
         const s = story.stageNodes.find((x) => x.uuid === o)
-        if (s && !s.image) issues.push({ level: 'warning', message: `« ${s.name} » est une option de menu sans image.`, node: s.uuid })
+        if (!s) continue
+        if (!s.image) issues.push({ level: 'warning', message: `« ${s.name} » est une option de menu sans image.`, node: s.uuid })
+        // On the device, turning the wheel in a menu that contains a story screen shows "error".
+        if (s.controlSettings.autoplay || !s.controlSettings.wheel || !s.controlSettings.ok)
+          issues.push({ level: 'error', message: `« ${s.name} » est une histoire placée dans un menu : la molette affichera « error » sur la Lunii.`, node: s.uuid, fixable: true })
+        else if (!s.okTransition) issues.push({ level: 'error', message: `Le choix « ${s.name} » ne mène à rien : ajoute la suite (écran suivant).`, node: s.uuid })
+        else if (!s.audio) issues.push({ level: 'warning', message: `Le choix « ${s.name} » n’a pas de son : enregistre son titre, il est lu quand on tourne la molette.`, node: s.uuid })
       }
     }
   }

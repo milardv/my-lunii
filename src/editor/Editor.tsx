@@ -243,6 +243,22 @@ function EditorInner({ session }: { session: EditorSession }) {
             <AnimatePresence>
               {showIssues && issues.length > 0 && (
                 <motion.div className="card" style={{ position: 'absolute', right: 0, top: 40, width: 320, padding: 8, zIndex: 10, transformOrigin: 'top right', maxHeight: 360, overflow: 'auto' }} initial={{ opacity: 0, transform: 'scale(0.96)' }} animate={{ opacity: 1, transform: 'scale(1)' }} exit={{ opacity: 0, transform: 'scale(0.98)', transition: { duration: 0.12 } }} transition={{ duration: 0.18, ease: EASE_OUT }}>
+                  {issues.some((i) => i.fixable) && (
+                    <button
+                      className="btn btn-sm btn-accent"
+                      style={{ width: '100%', marginBottom: 6 }}
+                      onClick={() => {
+                        let n = 0
+                        mutate((s) => {
+                          n = ops.fixMenus(s)
+                        })
+                        setShowIssues(false)
+                        toast.success(`Menu réparé (${n} écran${n > 1 ? 's' : ''})`, { description: 'Chaque histoire a maintenant son écran de choix. Ajoute un son de titre à ces nouveaux écrans.' })
+                      }}
+                    >
+                      Corriger les menus automatiquement
+                    </button>
+                  )}
                   {issues.map((i, k) => (
                     <button key={k} className="btn btn-ghost btn-sm" style={{ width: '100%', justifyContent: 'flex-start', height: 'auto', padding: '8px 10px', whiteSpace: 'normal', textAlign: 'left', fontWeight: 600 }} onClick={() => { if (i.node) focus(i.node); setShowIssues(false) }}>
                       <span className="dot" style={{ background: i.level === 'error' ? 'var(--danger)' : 'var(--accent)', flexShrink: 0 }} /> {i.message}

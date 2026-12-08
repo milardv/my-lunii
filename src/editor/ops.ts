@@ -46,6 +46,8 @@ export function addNext(story: Story, stageId: string, kind: 'suite' | 'menu'): 
 
 export function addOption(story: Story, actionId: string): string {
   const a = story.actionNodes.find((x) => x.id === actionId)!
+  // Turning a "next screen" into a menu: the existing story screen gets its own choice screen first.
+  if (a.options.length === 1) fixMenus(story, [a.id], true)
   const last = a.options.at(-1)
   const lp = last ? pos(story, last) : { x: pos(story, actionId).x + 230, y: pos(story, actionId).y }
   const s = stage(story, 'menu', { x: lp.x, y: lp.y + (last ? STAGE_H + GAP_Y : 0) }, `Choix ${a.options.length + 1}`)
@@ -102,4 +104,32 @@ export function removeEdge(story: Story, edgeId: string) {
     const act = story.actionNodes.find((x) => x.id === a)
     if (act) act.options.splice(Number(b), 1)
   }
+}
+
+const isChoice = (s: StageNode) => s.controlSettings.wheel && s.controlSettings.ok && !s.controlSettings.autoplay
+
+/**
+ * In a menu, every option must be a choice screen (wheel + OK) leading to its story.
+ * Story screens found in a menu get a choice screen in front of them (same image), as on official packs.
+ * Returns the number of screens repaired.
+ */
+export function fixMenus(story: Story, only?: string[], force = false): number {
+  let fixed = 0
+  for (const a of story.actionNodes) {
+    if ((only && !only.includes(a.id)) || (a.options.length < 2 && !force)) continue
+    a.options = a.options.map((id, i) => {
+      const s = story.stageNodes.find((x) => x.uuid === id)
+      if (!s || isChoice(s)) return id
+      const p = s.position ?? { x: 0, y: 0 }
+      const link: ActionNode = { id: uid(), name: `Lecture ${s.name}`, options: [s.uuid], position: { x: p.x + 40, y: p.y + STAGE_H / 2 - 22 } }
+      story.actionNodes.push(link)
+      s.position = { x: p.x + 260, y: p.y }
+      const choice = stage(story, 'menu', p, `Choix ${i + 1}`)
+      choice.image = s.image
+      choice.okTransition = { actionNode: link.id, optionIndex: 0 }
+      fixed++
+      return choice.uuid
+    })
+  }
+  return fixed
 }
