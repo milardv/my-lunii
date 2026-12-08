@@ -113,7 +113,7 @@ export function validate(pack: Pack): Issue[] {
         // On the device, turning the wheel in a menu that contains a story screen shows "error".
         if (s.controlSettings.autoplay || !s.controlSettings.wheel || !s.controlSettings.ok)
           issues.push({ level: 'error', message: `« ${s.name} » est une histoire placée dans un menu : la molette affichera « error » sur la Lunii.`, node: s.uuid, fixable: true })
-        else if (!s.okTransition) issues.push({ level: 'error', message: `Le choix « ${s.name} » ne mène à rien : ajoute la suite (écran suivant).`, node: s.uuid })
+        else if (!s.okTransition) issues.push({ level: 'warning', message: `Le choix « ${s.name} » ne mène à rien : OK ne fait rien, la Lunii reste sur cet écran. Ajoute un écran suivant si besoin.`, node: s.uuid })
         else if (!s.audio) issues.push({ level: 'warning', message: `Le choix « ${s.name} » n’a pas de son : enregistre son titre, il est lu quand on tourne la molette.`, node: s.uuid })
       }
     }

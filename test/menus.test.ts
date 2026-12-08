@@ -16,7 +16,7 @@ s.stageNodes.push(castle)
 suite.options.push('castle')
 const errors = validate(pack).filter((i) => i.level === 'error')
 assert(errors.some((e) => e.fixable && e.node === story), 'story screen inside a menu is reported (fixable)')
-assert(errors.some((e) => e.node === 'castle' && /ne mène à rien/.test(e.message)), 'dead-end choice is reported')
+assert(validate(pack).some((e) => e.level === 'warning' && e.node === 'castle' && /ne mène à rien/.test(e.message)), 'dead-end choice is a warning')
 assert(fixMenus(s) === 1, 'fixMenus wraps the story screen in a choice screen')
 const menu = s.actionNodes[0]
 const choice = s.stageNodes.find((x) => x.uuid === menu.options[0])!
