@@ -71,7 +71,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         )
         const draft = (await store.drafts()).find((d) => d.pack.uuid === pack.uuid)
         await store.saveMeta(pack.uuid, { title, description: pack.story.description, imagesVersion: draft?.imagesVersion, installedAt: Date.now() })
-        toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Copie vérifiée. Éjecte la Lunii (icône ⏏ du gestionnaire de fichiers) avant de la débrancher.', duration: 8000 })
+        toast.success(replacing ? `« ${title} » mise à jour` : `« ${title} » est sur la Lunii`, { id, description: 'Copie vérifiée. Avant de débrancher : bouton « Éjecter… » de Ma Lunii, puis ⏏ dans le gestionnaire de fichiers.', duration: 8000 })
         await refresh()
         return true
       } catch (e) {

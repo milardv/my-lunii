@@ -107,6 +107,13 @@ export function DeviceProvider({ children }: { children: ReactNode }) {
     setDevice(null)
     setPacks(null)
     setStatus(handle.current ? 'reconnect' : 'idle')
+    // A web page cannot unmount a drive: only the system can, and skipping it corrupts the Lunii's memory.
+    const command = 'udisksctl unmount -b $(findmnt -no SOURCE -T /media/$USER/LUNII)'
+    toast('Éjecte la Lunii avant de la débrancher', {
+      duration: 30000,
+      description: 'Le navigateur ne peut pas le faire : clique sur ⏏ à côté de « LUNII » dans le gestionnaire de fichiers, ou lance la commande copiée. Débrancher sans éjecter abîme sa mémoire.',
+      action: { label: 'Copier la commande', onClick: () => void navigator.clipboard.writeText(command) },
+    })
   }, [])
 
   const refresh = useCallback(async () => {

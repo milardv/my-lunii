@@ -283,7 +283,7 @@ export function DeviceView({ goLibrary }: { goLibrary: () => void }) {
           </div>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={refresh}><RefreshCw /> Actualiser</button>
-        <button className="btn btn-ghost btn-sm" onClick={disconnect}><Unplug /> Déconnecter</button>
+        <button className="btn btn-ghost btn-sm" onClick={disconnect}><Unplug /> Éjecter…</button>
       </motion.div>
 
       {packs && (
