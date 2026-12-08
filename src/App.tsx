@@ -1,0 +1,67 @@
+import { useState } from 'react'
+import { motion } from 'motion/react'
+import { Toaster } from 'sonner'
+import { Library, Palette, Usb } from 'lucide-react'
+import { DeviceProvider, useDevice } from './app/device'
+import { WorkspaceProvider } from './app/workspace'
+import { DeviceView } from './features/DeviceView'
+import { LibraryView } from './features/LibraryView'
+import { AtelierView } from './features/AtelierView'
+import { Editor } from './editor/Editor'
+import { PlayerBar } from './components/PlayerBar'
+
+type Tab = 'device' | 'library' | 'atelier'
+const TABS: { id: Tab; label: string; icon: typeof Usb }[] = [
+  { id: 'device', label: 'Ma Lunii', icon: Usb },
+  { id: 'library', label: 'Bibliothèque', icon: Library },
+  { id: 'atelier', label: 'Atelier', icon: Palette },
+]
+
+function Shell() {
+  const [tab, setTab] = useState<Tab>('device')
+  const { status, device, connect, reconnect } = useDevice()
+  const on = status === 'connected'
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark" aria-hidden>🌙</span>
+          <span>Ma Lunii</span>
+        </div>
+        <nav className="tabs" role="tablist">
+          {TABS.map((t) => (
+            <button key={t.id} role="tab" className="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+              {tab === t.id && <motion.span layoutId="tab-pill" className="tab-pill" transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }} />}
+              <t.icon />
+              <span>{t.label}</span>
+            </button>
+          ))}
+        </nav>
+        {status !== 'unsupported' && (
+          <button className="status" onClick={() => (on ? setTab('device') : status === 'reconnect' ? reconnect() : connect())} title={on ? 'Lunii connectée' : 'Connecter la Lunii'}>
+            <span className="dot" data-on={on} />
+            {on ? device?.name ?? 'Lunii' : 'Non branchée'}
+          </button>
+        )}
+      </header>
+      <motion.main key={tab} initial={{ opacity: 0, transform: 'translateY(6px)' }} animate={{ opacity: 1, transform: 'translateY(0px)' }} transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}>
+        {tab === 'device' && <DeviceView goLibrary={() => setTab('library')} />}
+        {tab === 'library' && <LibraryView />}
+        {tab === 'atelier' && <AtelierView />}
+      </motion.main>
+      <Editor />
+      <PlayerBar />
+      <Toaster position="bottom-right" richColors closeButton toastOptions={{ style: { borderRadius: 16 } }} />
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <DeviceProvider>
+      <WorkspaceProvider>
+        <Shell />
+      </WorkspaceProvider>
+    </DeviceProvider>
+  )
+}

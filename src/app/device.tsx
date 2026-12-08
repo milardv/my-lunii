@@ -1,0 +1,143 @@
+// Lunii connection state, shared by the whole app.
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { toast } from 'sonner'
+import { LuniiDevice, NotALuniiError, fsAccessSupported, type DevicePack } from '../lib/lunii/device'
+import { store } from '../lib/store'
+import { displayUrl } from '../lib/display'
+import { assetBlob, squareOne } from '../lib/pack'
+
+export type PackInfo = DevicePack & { title: string; cover: string | null; official: boolean }
+type Status = 'unsupported' | 'idle' | 'reconnect' | 'connected'
+
+type Ctx = {
+  status: Status
+  device: LuniiDevice | null
+  packs: PackInfo[] | null
+  connect: () => Promise<void>
+  reconnect: () => Promise<void>
+  disconnect: () => Promise<void>
+  refresh: () => Promise<void>
+  rename: (uuid: string, title: string) => Promise<void>
+}
+
+const DeviceContext = createContext<Ctx>(null as unknown as Ctx)
+export const useDevice = () => useContext(DeviceContext)
+
+type PermissionHandle = FileSystemDirectoryHandle & {
+  queryPermission(d: { mode: 'readwrite' }): Promise<PermissionState>
+  requestPermission(d: { mode: 'readwrite' }): Promise<PermissionState>
+}
+
+export const defaultTitle = (uuid: string) => `Histoire ${uuid.replace(/-/g, '').slice(-8).toUpperCase()}`
+
+export function DeviceProvider({ children }: { children: ReactNode }) {
+  const [status, setStatus] = useState<Status>(fsAccessSupported() ? 'idle' : 'unsupported')
+  const [device, setDevice] = useState<LuniiDevice | null>(null)
+  const [packs, setPacks] = useState<PackInfo[] | null>(null)
+  const handle = useRef<PermissionHandle | null>(null)
+
+  const load = useCallback(async (d: LuniiDevice) => {
+    const list = await d.listPacks()
+    const infos = await Promise.all(
+      list.map(async (p): Promise<PackInfo> => {
+        const meta = await store.meta(p.uuid)
+        let cover: string | null = null
+        if (p.present) {
+          try {
+            const pack = await d.readPack(p.uuid, '')
+            const blob = await assetBlob(pack, squareOne(pack.story)?.image)
+            cover = blob ? await displayUrl(blob) : null
+          } catch (e) {
+            console.warn('Lecture du pack impossible', p.uuid, e)
+          }
+        }
+        return { ...p, title: meta?.title ?? defaultTitle(p.uuid), cover, official: !meta }
+      }),
+    )
+    setPacks(infos)
+  }, [])
+
+  const open = useCallback(
+    async (h: PermissionHandle, quiet = false) => {
+      const d = await LuniiDevice.open(h)
+      handle.current = h
+      await store.saveHandle(h)
+      setDevice(d)
+      setStatus('connected')
+      await load(d)
+      if (!quiet) toast.success('Lunii connectée', { description: `Firmware ${d.info.firmware}` })
+    },
+    [load],
+  )
+
+  const connect = useCallback(async () => {
+    try {
+      const h = (await (window as unknown as { showDirectoryPicker(o: object): Promise<PermissionHandle> }).showDirectoryPicker({ id: 'lunii', mode: 'readwrite' }))
+      await open(h)
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return
+      toast.error(e instanceof NotALuniiError ? e.message : 'Connexion impossible', { description: e instanceof NotALuniiError ? undefined : String(e) })
+    }
+  }, [open])
+
+  const reconnect = useCallback(async () => {
+    const h = handle.current
+    if (!h) return connect()
+    try {
+      if ((await h.requestPermission({ mode: 'readwrite' })) !== 'granted') return
+      await open(h)
+    } catch {
+      toast.error('Lunii introuvable', { description: 'Vérifie qu’elle est branchée et allumée, puis choisis le lecteur.' })
+      await connect()
+    }
+  }, [connect, open])
+
+  const disconnect = useCallback(async () => {
+    setDevice(null)
+    setPacks(null)
+    setStatus(handle.current ? 'reconnect' : 'idle')
+  }, [])
+
+  const refresh = useCallback(async () => {
+    if (device) await load(device)
+  }, [device, load])
+
+  const rename = useCallback(async (uuid: string, title: string) => {
+    const meta = (await store.meta(uuid)) ?? { title }
+    await store.saveMeta(uuid, { ...meta, title })
+    setPacks((ps) => ps?.map((p) => (p.uuid === uuid ? { ...p, title, official: false } : p)) ?? null)
+  }, [])
+
+  // Restore the last device on startup.
+  useEffect(() => {
+    if (status === 'unsupported') return
+    void store.handle().then(async (h) => {
+      if (!h) return
+      handle.current = h as PermissionHandle
+      setStatus('reconnect')
+      if ((await handle.current.queryPermission({ mode: 'readwrite' })) === 'granted') await open(handle.current, true).catch(() => {})
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Detect unplug while connected, and replug while permission is still granted.
+  useEffect(() => {
+    const id = window.setInterval(async () => {
+      if (device) {
+        if (!(await device.alive())) {
+          setDevice(null)
+          setPacks(null)
+          setStatus('reconnect')
+          toast('Lunii débranchée', { description: 'Rebranche-la pour continuer.' })
+        }
+      } else if (handle.current && status === 'reconnect' && !document.hidden) {
+        if ((await handle.current.queryPermission({ mode: 'readwrite' }).catch(() => 'denied')) === 'granted') {
+          await open(handle.current).catch(() => {})
+        }
+      }
+    }, 2500)
+    return () => clearInterval(id)
+  }, [device, status, open])
+
+  return <DeviceContext.Provider value={{ status, device, packs, connect, reconnect, disconnect, refresh, rename }}>{children}</DeviceContext.Provider>
+}
